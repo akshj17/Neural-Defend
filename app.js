@@ -97,3 +97,4 @@ if(a==='brief'){const url=URL.createObjectURL(new Blob([calc()],{type:'text/plai
 render()
 }
 reset()
+if(location.hash==="#business")go(3)

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroCall · Reported fraud and model tests</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:linear-gradient(#f6f1ff,white 55%);--blue:#6821d8;--ink:#191329}
+main{max-width:810px;margin:auto;padding:0 16px 50px}
+article{background:white;border:1px solid #e8e0fa;border-radius:22px;padding:clamp(16px,4vw,36px);margin:24px 0;box-shadow:0 12px 40px #41208409}
+h1{font-size:clamp(31px,5vw,48px)}h2{font-size:clamp(21px,4vw,30px)}
+p{line-height:1.55;margin:12px 0}a{color:var(--blue)}
+.choices{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.choices button{border-radius:24px;font-size:14px;padding:10px 14px;min-height:44px}
+button[aria-pressed=true]{background:var(--blue);color:white}
+strong{display:block;font-size:clamp(30px,6vw,54px);letter-spacing:-.05em;color:var(--blue)}
+aside{background:#f7f4ff;padding:16px;border-radius:14px;margin:18px 0}
+aside p{margin-bottom:0}small{font-size:14px;color:var(--mute)}summary{color:var(--blue)}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><b>NeuroCall</b></a><a href="index.html">Back to simulation</a></header>
+<main>
+<h1>When a familiar voice moves money</h1>
+<article>
+<h2>Where could your team pause?</h2>
+<div class="choices" id="cases" role="group" aria-label="Reported incident"></div>
+<div id="incident" aria-live="polite"></div>
+<aside><b>What would your team do?</b>
+<div class="choices" id="checks" role="group" aria-label="Verification method"></div>
+<div id="response" aria-live="polite"></div></aside>
+<small>These figures describe reported incidents. The exercise illustrates a possible response. No NeuroCall intervention or savings are claimed.</small>
+</article>
+<article id="benchmark">
+<h2>How does phone quality affect detection?</h2>
+<p>Podonos tested Neural Defend’s Arcas 90M model on 4,524 clips under three audio conditions.</p>
+<div id="channels" class="choices" role="group" aria-label="Audio test conditions"></div>
+<div id="score" aria-live="polite"></div>
+<p><a href="https://www.podonos.com/blog/audio-deepfake-detection-benchmark-telephony-leaderboards" target="_blank" rel="noopener">View Podonos test results ↗</a></p>
+<details><summary>What does this mean for live calls?</summary>
+<p>NeuroCall analyses authorised audio and can alert an employee to possible synthetic speech. Your team decides how to verify the request. Neural Defend does not publish a live NeuroCall accuracy or latency figure.</p>
+<p>The ₹25 lakh call uses scripted ElevenLabs audio and a simulated alert. A pilot should measure false alarms, missed detections and time to first warning on your own lines.</p>
+<a href="https://neuraldefend.com/insights/topics/voice-deepfake-detection-for-contact-centers" target="_blank" rel="noopener">Neural Defend’s evaluation guide ↗</a></details>
+</article>
+<a class="button primary" href="index.html#business">Estimate your own exposure →</a>
+</main>
+<script>
+const cases=[
+ ['Fideuram','Private banking · Italy · 2026','About €95 million','transferred across multiple payments','A message appeared to come from the group CEO. A follow-up call reportedly used a cloned lawyer’s voice to confirm the request.','Call the legal office using the internal directory before authorising the first transfer.','Neural Defend','https://neuraldefend.com/insights/weekly-threat-report/2026-09-28'],
+ ['Mumbai','Corporate finance · India · 2026','Over ₹10 crore','allegedly transferred to 63 accounts','Delhi Police alleged that a caller mimicked a managing director’s voice using AI and directed a deputy general manager to make multiple transfers.','Call the managing director on a saved number and verify the beneficiaries independently.','India Today','https://www.indiatoday.in/cities/delhi/story/ai-voice-cloning-fraud-delhi-police-arrest-five-rs-10-crore-mumbai-company-scam-2928485-2026-06-17'],
+ ['Arup','Engineering · Hong Kong · 2024','About HK$200 million','reported loss','An employee received a message impersonating the CFO and joined a deepfake video meeting. Hong Kong authorities reported transfers to five local accounts.','End the meeting and contact the CFO through a trusted company channel before releasing funds.','Hong Kong government','https://www.info.gov.hk/gia/general/202406/26/P2024062600192p.htm']
+]
+const channels=[['Studio','99.93','0.1','0.0'],['16 kHz wideband','99.60','0.4','0.4'],['8 kHz narrowband','98.94','1.5','0.7']]
+function choices(id,labels,select,initial=0){
+ const group=document.getElementById(id)
+ const buttons=labels.map((label,i)=>{
+  const b=document.createElement('button')
+  b.textContent=label
+  b.onclick=()=>{buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));select(i)}
+  group.append(b)
+  return b
+ })
+ if(initial>=0)buttons[initial].click()
+}
+choices('cases',cases.map(c=>c[0]),i=>{
+ const [,context,amount,meaning,story,check,source,url]=cases[i]
+ document.querySelector('#incident').innerHTML='<small>'+context+'</small><strong>'+amount+'</strong>'+meaning+'<p>'+story+'</p><a target="_blank" rel="noopener" href="'+url+'">'+source+' ↗</a>'+(i===2?' · <a target="_blank" rel="noopener" href="https://www.theguardian.com/technology/article/2024/may/17/uk-engineering-arup-deepfake-scam-hong-kong-ai-video">Arup confirmation ↗</a>':'')
+ document.querySelector('#checks').replaceChildren()
+ document.querySelector('#response').textContent=''
+ choices('checks',['Ask the same caller','Verify independently'],j=>{
+  document.querySelector('#response').textContent=(j?'Payment paused in this exercise. ':'The same person can repeat a false instruction. ')+check
+ },-1)
+})
+choices('channels',channels.map(c=>c[0]),i=>{
+ const [,accuracy,fp,fn]=channels[i]
+ document.querySelector('#score').innerHTML='<strong>'+accuracy+'%</strong>Model accuracy on the test set<p>Genuine clips flagged: '+fp+'% · Synthetic clips missed: '+fn+'%</p><small>Rounded test rates. These do not measure the likelihood that an individual call is fake.</small>'
+},1)
+</script></body></html>
