@@ -6,6 +6,8 @@
 <link rel="stylesheet" href="voice.css">
 <script defer src="assets/gsap.min.js"></script><script defer src="assets/ScrollTrigger.min.js"></script>
 <script defer src="glass.js"></script><script defer src="voice.js"></script>
+<link rel="stylesheet" href="business.css">
+<script defer src="business.js"></script>
 </head>
 <body>
 <header>
@@ -42,14 +44,56 @@
 <a href="evidence.html#benchmark">See false alarms and missed detections →</a>
 </div>
 </section>
-<section id="business" class="chapter">
-<div><small>02 / Business case</small><h2>Would it pay<br>for itself?</h2>
-<p>Model the losses that could get past your current approvals. Change any assumption.</p>
-<form id="model"></form></div>
-<div class="surface" id="impact"><label>Estimated annual net benefit</label>
-<div id="result" aria-live="polite"></div>
-<button class="pill" id="download">Download business case ↓</button>
-<p class="note">Illustrative pricing and prevention assumptions. No guaranteed savings.</p></div>
+<section id="business" class="chapter" aria-labelledby="case-title">
+<div class="case-head">
+<div><small>02 / Business case</small><h2 id="case-title">What could you save?</h2></div>
+<div class="case-actions"><button id="restore">↺ Reset</button><button class="pill" id="download">Download business case ↓</button></div>
+</div>
+<div class="desk">
+<div class="settings pane">
+<div class="spread"><h3>One fake call</h3><span id="call-state">Example</span></div>
+<label class="item" for="transfer">Payment at risk <output id="amount"></output></label>
+<input type="range" id="transfer" min="100000" max="10000000" step="100000" value="2500000">
+<div class="presets"><button data-size="500000">₹5 lakh</button><button data-size="2500000">₹25 lakh</button><button data-size="10000000">₹1 crore</button></div>
+<div class="pair">
+<div><span>If paid</span><b id="paid"></b></div>
+<div><span>If held</span><b>₹0</b></div>
+</div>
+<div class="fine">Transfer loss after recovery, before staff time.</div>
+<label class="item" for="incidents">Successful scams per year <output id="freq"></output></label>
+<input id="incidents" type="range" min="0" max="5" value="1" step=".1">
+<label class="item" for="prevent">Extra losses prevented <output id="rate"></output></label>
+<input id="prevent" type="range" min="0" max="100" step="1" value="25">
+<div class="fine">Beyond existing checks. Adjust to test a scenario.</div>
+</div>
+<div class="balance pane" id="impact">
+<div class="spread"><h3 id="outcome">Estimated annual savings</h3><span id="roi"></span></div>
+<strong id="net"></strong>
+<div id="comparison">
+<div class="item">Current annual loss <b id="current"></b></div>
+<div class="track"><i id="before"></i></div>
+<div class="item">With NeuroCall <b id="afterTotal"></b></div>
+<div class="track"><i id="remaining"></i><i id="fees"></i></div>
+<div class="legend"><span>Fraud losses</span><span>Software &amp; reviews</span></div>
+</div>
+<div id="threshold" aria-live="polite"></div>
+</div>
+<div class="workings pane">
+<details id="details"><summary>See the math &amp; edit costs <span id="costSummary"></span></summary>
+<form id="model">
+<label>Protected employees<input id="staff" type="number" value="50" min="1" max="1000000" required></label>
+<label>Amount recovered (%)<input id="recovery" type="number" value="0" min="0" max="100" step="any" required></label>
+<label>Staff hours per scam<input id="hours" type="number" value="8" min="0" max="10000" step="any" required></label>
+<label>Cost per hour (₹)<input id="hourly" type="number" value="1500" min="0" max="1000000" required></label>
+<label>Annual software fee (₹)<input id="software" type="number" value="180000" min="0" max="1000000000" placeholder="Enter annual quote" required></label>
+<label>Annual review cost (₹)<input id="reviews" type="number" value="30000" min="0" max="1000000000" required></label>
+</form>
+<div class="fine">Proposed pricing for Indian wealth firms. Up to 50 staff ₹15,000/month, up to 200 ₹45,000/month. Above 200, enter a quote.</div>
+<div id="working"></div>
+</details>
+</div>
+</div>
+<div class="case-foot">Illustrative figures for a wealth management CFO. <a href="evidence.html">Explore reported cases ↗</a></div>
 </section>
 <section class="chapter" id="pilot">
 <div><small>03 / Deployment</small><h2>Start with one<br>treasury line.</h2>
