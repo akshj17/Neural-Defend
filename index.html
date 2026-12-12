@@ -20,11 +20,26 @@
 <main>
 <section id="call">
 <div class="hero">
+<div class="call-copy">
+<div class="rounds" role="group" aria-label="Call version">
+<button id="without" aria-pressed="true">Without NeuroCall</button>
+<button id="with" aria-pressed="false">With NeuroCall</button>
+</div>
 <div id="words" aria-live="polite"></div>
+</div>
 <div class="visual">
 <div id="signal"><i></i><span>CFO calling</span></div>
 <div id="wave" aria-hidden="true"><div id="rods"></div><canvas></canvas></div>
-<div id="inspection"></div>
+<div id="inspection">
+<div id="risk" hidden>
+<div class="risk-label"><span>Simulated voice risk</span><b id="risk-value"></b></div>
+<div class="risk-track" aria-hidden="true"><i></i></div>
+</div>
+<div id="review" hidden>
+<label for="seek">Replay from <output>1.55</output> s</label>
+<input id="seek" type="range" min="0" max="2.6" step=".01" value="1.55" aria-label="Choose where to start replaying the call">
+</div>
+</div>
 </div>
 </div>
 <div class="utility">
