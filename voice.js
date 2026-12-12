@@ -3,7 +3,30 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const phone='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 2.2c.8-.6 2-.3 2.5.5l2.1 4.6c.3.7.1 1.4-.4 1.9l-1.8 1.7a16 16 0 005.6 5.5l1.6-1.8c.5-.5 1.3-.7 2-.4l4.4 2.1c1 .5 1.2 1.5.7 2.5l-1.3 2c-.7 1-2 1.5-3.3 1.3C10.2 21 3 13.8 1.9 6.7c-.2-1.3.3-2.6 1.4-3.3Z"/></svg>'
 let player,currentClip,sound=true,tick,stage='start'
 createWave()
-const text='“Pachchees lakh abhi transfer karo. Main meeting mein hoon.”'
+// Caption times follow speaker changes in the two ElevenLabs recordings.
+const dialogue={
+ call:[
+  [0,'You','Hello? Haan sir, boliye.'],
+  [2.27,'Caller','Haan, suno… woh vendor wali payment abhi pending hai na?'],
+  [6.65,'You','Ji sir, pachchees lakh wali? Aapka approval baaki hai.'],
+  [10.49,'Caller','Haan, wahi. Abhi release kar do, main meeting mein hoon.'],
+  [13.98,'Caller','Mail thodi der mein karta hoon.']
+ ],
+ reply:[
+  [0,'You','Sir, abhi aapne pachchees lakh release karne ko kaha tha na?'],
+  [3.41,'CFO','Maine toh koi payment nahi maangi.']
+ ]
+}
+const duration={call:15.48,reply:6.07}
+function caption(clip,seconds){
+ const [,speaker,line]=dialogue[clip].findLast(([time])=>seconds>=time)
+ return speaker+' · “'+line+'”'
+}
+function syncCaption(clip,seconds){
+ const p=$('#words p')
+ const line=caption(clip,seconds)
+ if(p.textContent!==line)p.textContent=line
+}
 const btn=(id,label,alt=false)=>'<button id="'+id+'" class="pill '+(alt?'secondary':'')+'">'+label+'</button>'
 function stopAudio(){
  if(tick){gsap.ticker.remove(tick);tick=null}
@@ -34,7 +57,7 @@ function play(clip,done,onTime,offset=0){
   const fallback=fallbackStart!==undefined
   const seconds=fallback?(performance.now()-fallbackStart)/1000:track.currentTime
   onTime?.(seconds)
-  if(fallback&&seconds>=3.1)end()
+  if(fallback&&seconds>=duration[clip])end()
  }
  gsap.ticker.add(tick)
  track.play().catch(()=>track.onerror?.())
@@ -48,11 +71,14 @@ function draw(title,desc,label,buttons,mode='',note='Simulated call · No real p
  if(!reduced)gsap.fromTo('#words',{opacity:0,y:14},{opacity:1,y:0,duration:.42,overwrite:true})
 }
 let protectedCall=false,firstPaid=false,autoReplay
+$('#seek').max=duration.call-.05
 $('#without').onclick=()=>go('start')
 $('#with').onclick=()=>go('rewind')
 // Scripted cues for the recorded request. Audio volume drives only the glass waveform.
-const alertTime=1.55
-const cues=[[0,0],[.32,19],[.55,33],[.76,24],[1.12,56],[1.26,48],[alertTime,83],[1.87,89],[2.14,84],[2.53,92]]
+const alertTime=12.65
+// Hold the estimate while the employee speaks. Only the caller adds evidence.
+const cues=[[0,0],[2.27,0],[2.95,17],[3.34,13],[4.3,32],[4.9,26],[5.8,48],[6.65,41],
+ [10.49,41],[11.1,58],[11.65,52],[12.15,69],[alertTime,83],[13.4,87],[13.98,81],[14.8,89],[duration.call,92]]
 function showRisk(seconds){
  const next=cues.findIndex(([time])=>time>seconds)
  let score=cues.at(-1)[1]
@@ -60,24 +86,25 @@ function showRisk(seconds){
   const [start,low]=cues[next-1],[end,high]=cues[next]
   score=Math.round(low+(high-low)*(seconds-start)/(end-start))
  }
- const label=seconds<.12?'Listening…':score+'%'
+ const label=score===0?'Listening…':score+'%'
  if($('#risk-value').textContent===label)return
  $('#risk-value').textContent=label
  $('#risk i').style.transform='scaleX('+score/100+')'
 }
-function warning(){
+function warning(seconds){
  stage='warning'
- draw('Possible cloned voice.','Pause the ₹25 lakh payment, then call the CFO using the company directory.','High risk · Verify caller',btn('pause-payment','Pause payment')+btn('inspect','Replay audio',true),'warn','Simulated alert · Payment pending')
+ draw('Possible cloned voice.',caption('call',seconds),'High risk · Verify caller',btn('pause-payment','Pause payment')+btn('inspect','Replay audio',true),'warn','Simulated alert · Pause ₹25 lakh and call the CFO')
 }
 function protectedReplay(offset=0){
  $('#risk').hidden=false
  showRisk(offset)
  const update=seconds=>{
   showRisk(seconds)
-  if(stage==='rewind'&&seconds>=alertTime)warning()
+  if(stage==='rewind'&&seconds>=alertTime)warning(seconds)
+  else syncCaption('call',seconds)
  }
  play('call',()=>{
-  update(cues.at(-1)[0])
+  update(duration.call)
   $('#review').hidden=false
  },update,offset)
 }
@@ -99,11 +126,11 @@ function go(next,offset=0){
  if(callStatus[next])$('#call-state').textContent=callStatus[next]
  if(next==='start')draw('Would you bet<br>₹25 lakh on<br>this voice?','','CFO calling',btn('answer',phone+'Answer call'),'','First, take the call without NeuroCall.')
  if(next==='answer'||next==='rewind'){
-  draw('₹25,00,000',text,protectedCall?'Analysing voice':'CFO · Connected','','',protectedCall?'Same recording · Simulated detection':'Simulated call · Transfer ₹25 lakh now. I’m in a meeting.')
+  draw('₹25,00,000',caption('call',offset),protectedCall?'Analysing voice':'CFO · Connected','','',protectedCall?'Same recording · Simulated detection':'Simulated call · No real payment')
   if(protectedCall)protectedReplay(offset)
-  else play('call',()=>go('choose'))
+  else play('call',()=>go('choose'),seconds=>syncCaption('call',seconds))
  }
- if(next==='choose')draw('Release ₹25 lakh?',text,'Call ended',btn('proceed','Proceed with payment'))
+ if(next==='choose')draw('Release ₹25 lakh?','The caller said approval would follow by email.','Call ended',btn('proceed','Proceed with payment'))
  if(next==='proceed'){
   firstPaid=true
   draw('₹25 lakh sent<br>to an impostor.','The same call will replay with NeuroCall in a moment.','Transfer complete',btn('rewind','Watch with NeuroCall'),'loss')
@@ -111,8 +138,8 @@ function go(next,offset=0){
  }
  if(next==='pause-payment')draw('Payment paused.','Verify the request on the CFO’s saved company number.','₹25 lakh on hold',btn('callback',phone+'Call CFO'),'warn','Company directory · Simulated callback')
  if(next==='callback'){
-  draw('Calling the CFO…','“Maine toh koi payment nahi maangi.”','Company directory','','','Payment on hold · Simulated callback')
-  play('reply',()=>go('denied'))
+  draw('CFO connected',caption('reply',0),'Company directory','','','Payment on hold · Simulated callback')
+  play('reply',()=>go('denied'),seconds=>syncCaption('reply',seconds))
  }
  if(next==='denied')draw('Request denied.','The CFO confirmed the request was fake. The payment stays on hold.','Callback complete',btn('escalated','Escalate to security →'),'safe')
  if(next==='escalated')draw('₹25 lakh on hold.',!firstPaid?'You paused the payment and verified the request with the CFO.':'Without NeuroCall, you sent the payment. This time the warning prompted a callback before release.','Security notified','<a class="pill" href="#business">Estimate your ROI ↓</a>'+btn('start','Try again',true),'safe','Simulated escalation · No real payment')
