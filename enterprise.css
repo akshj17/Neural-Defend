@@ -1,0 +1,7 @@
+body{--blue:#7500dd;--ink:#16101e;--mute:#605968;background:linear-gradient(175deg,#f6f2fc,white 75%)}
+.primary,#reset,nav .on,.segment .on,button[aria-pressed=true]{background:linear-gradient(120deg,#8905fa,#5700be)}
+.brand .wave{color:#7500dd}
+.card,.stage,article{border-radius:24px;border-color:#e9e2f3;box-shadow:0 14px 50px #4926780d}
+button,.button,#reset{border-radius:32px}
+.stage,.night{background:radial-gradient(ellipse at 50% 40%,#402067,#130c27 80%)}
+#app .night,#app .stage{color:#fff}

@@ -2,9 +2,18 @@
 
 **Start with CFOs of Indian wealth management firms.** Ask how often a call influences an urgent payment from the firm's own account. Disqualify firms where the call cannot change the decision or there is no approved way to access work audio.
 
+## Violet website
+
+Open index.html in a modern browser or serve the extracted directory as a static site. All fonts, audio, GSAP and ScrollTrigger are local. See [GSAP licence](https://gsap.com/standard-license). WebGL renders the capsule reflections, with a CSS fallback. Recorded amplitudes in glass.js drive the animation. No microphone or API key is needed.
+
+- Try both payment decisions. Replay the request with the simulated alert, seek through the sample, call the directory number and escalate.
+- Explore the three incidents and Podonos test results on evidence.html. The 1.55-second marker is an illustrative cue chosen for the demo.
+- Scroll to the calculator. Download a personalised text summary. Deployment opens the separate IT exercise at deployment.html.
+- The pitch deck and backup video predate the new landing page and show the IT exercise.
+
 ## Run the presentation
 
-Extract the full folder. Open [pitch.html](pitch.html) in a browser, use the arrows, and click Play on slide 4. Slide 9 opens [the demo](index.html) in a new tab. The closing QR opens Neural Defend's product page. The [PDF](NeuroCall-Pitch.pdf) uses relative links that some PDF viewers block. Use the HTML deck for playback.
+Extract the full folder. Open [pitch.html](pitch.html) in a browser, use the arrows, and click Play on slide 4. Slide 9 opens [the demo](index.html) in a new tab. Choose Deployment for the IT walkthrough below. The closing QR opens Neural Defend's product page. The [PDF](NeuroCall-Pitch.pdf) uses relative links that some PDF viewers block. Use the HTML deck for playback.
 
 | Clock | Cue |
 | --- | --- |
