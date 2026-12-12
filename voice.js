@@ -47,7 +47,7 @@ function draw(title,desc,label,buttons,mode='',note='Simulated call · No real p
  $('#words').innerHTML='<h1 tabindex="-1" class="'+(stage==='start'?'':'compact')+'">'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+(buttons?'<div class="actions">'+buttons+'</div>':'')+'<p class="note">'+note+'</p>'
  if(!reduced)gsap.fromTo('#words',{opacity:0,y:14},{opacity:1,y:0,duration:.42,overwrite:true})
 }
-let protectedCall=false,firstPaid=null,autoReplay
+let protectedCall=false,firstPaid=false,autoReplay
 $('#without').onclick=()=>go('start')
 $('#with').onclick=()=>go('rewind')
 // Scripted cues for the recorded request. Audio volume drives only the glass waveform.
@@ -88,37 +88,34 @@ function go(next,offset=0){
  stopAudio()
  clearTimeout(autoReplay)
  stage=next
- if(next==='start'){protectedCall=false;firstPaid=null}
+ if(next==='start'){protectedCall=false;firstPaid=false}
  if(next==='rewind'){
   protectedCall=true
   $('#seek').value=alertTime
   $('#review output').value=alertTime
  }
  $('#risk').hidden=$('#review').hidden=true
- const callStatus={start:'Example',answer:'Call in progress',proceed:'Paid in demo',verify:'On hold in demo',rewind:'Payment pending','pause-payment':'On hold in demo'}
+ const callStatus={start:'Example',answer:'Call in progress',proceed:'Paid in demo',choose:'Call ended',rewind:'Payment pending','pause-payment':'On hold in demo'}
  if(callStatus[next])$('#call-state').textContent=callStatus[next]
- if(next==='start')draw('Would you bet<br>₹25 lakh on<br>this voice?','','CFO calling',btn('answer',phone+'Answer call'),'','Hear the same request twice. First, decide without a warning.')
+ if(next==='start')draw('Would you bet<br>₹25 lakh on<br>this voice?','','CFO calling',btn('answer',phone+'Answer call'),'','First, take the call without NeuroCall.')
  if(next==='answer'||next==='rewind'){
   draw('₹25,00,000',text,protectedCall?'Analysing voice':'CFO · Connected','','',protectedCall?'Same recording · Simulated detection':'Simulated call · Transfer ₹25 lakh now. I’m in a meeting.')
   if(protectedCall)protectedReplay(offset)
   else play('call',()=>go('choose'))
  }
- if(next==='choose')draw('Release ₹25 lakh?',text,'Your decision',btn('proceed','Proceed',true)+btn('verify','Pause & verify')+btn('answer','Listen again',true))
- if(next==='held')firstPaid=false
- if(next==='held'||next==='proceed')autoReplay=setTimeout(()=>go('rewind'),3500)
- const replay=btn('rewind','Replay now ↶')
+ if(next==='choose')draw('Release ₹25 lakh?',text,'Call ended',btn('proceed','Proceed with payment'))
  if(next==='proceed'){
   firstPaid=true
-  draw('₹25 lakh sent<br>to an impostor.','The same call will replay with NeuroCall in a moment.','Transfer complete',replay,'loss')
+  draw('₹25 lakh sent<br>to an impostor.','The same call will replay with NeuroCall in a moment.','Transfer complete',btn('rewind','Watch with NeuroCall'),'loss')
+  autoReplay=setTimeout(()=>go('rewind'),3500)
  }
- if(next==='held')draw('You stopped<br>the transfer.','Your callback caught the scam. The same call will replay with NeuroCall in a moment.','Payment on hold',replay,'safe')
  if(next==='pause-payment')draw('Payment paused.','Verify the request on the CFO’s saved company number.','₹25 lakh on hold',btn('callback',phone+'Call CFO'),'warn','Company directory · Simulated callback')
- if(next==='verify'||next==='callback'){
+ if(next==='callback'){
   draw('Calling the CFO…','“Maine toh koi payment nahi maangi.”','Company directory','','','Payment on hold · Simulated callback')
-  play('reply',()=>go(next==='verify'?'held':'denied'))
+  play('reply',()=>go('denied'))
  }
  if(next==='denied')draw('Request denied.','The CFO confirmed the request was fake. The payment stays on hold.','Callback complete',btn('escalated','Escalate to security →'),'safe')
- if(next==='escalated')draw('₹25 lakh on hold.',firstPaid===null?'You paused the payment and verified the request with the CFO.':firstPaid?'Without NeuroCall, you sent the payment. This time the warning prompted a callback before release.':'You held the payment both times. This time NeuroCall flagged the voice before your decision.','Security notified','<a class="pill" href="#business">Estimate your ROI ↓</a>'+btn('start','Try again',true),'safe','Simulated escalation · No real payment')
+ if(next==='escalated')draw('₹25 lakh on hold.',!firstPaid?'You paused the payment and verified the request with the CFO.':'Without NeuroCall, you sent the payment. This time the warning prompted a callback before release.','Security notified','<a class="pill" href="#business">Estimate your ROI ↓</a>'+btn('start','Try again',true),'safe','Simulated escalation · No real payment')
 }
 $('#words').onclick=e=>{
  const b=e.target.closest('button')
