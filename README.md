@@ -1,0 +1,44 @@
+# NeuroCall | Round 3
+
+**Start with CFOs of Indian wealth management firms.** Ask how often a call influences an urgent payment from the firm's own account. Disqualify firms where the call cannot change the decision or there is no approved way to access work audio.
+
+## Run the presentation
+
+Extract the full folder. Open [pitch.html](pitch.html) in a browser, use the arrows, and click Play on slide 4. Slide 9 opens [the demo](index.html) in a new tab. The closing QR opens Neural Defend's product page. The [PDF](NeuroCall-Pitch.pdf) uses relative links that some PDF viewers block. Use the HTML deck for playback.
+
+| Clock | Cue |
+| --- | --- |
+| 0:00–0:35 | Slides 1–3. Would you trust that voice with ₹25 lakh? Identify the CFO, treasury user and cost of a completed transfer. |
+| 0:35–1:57 | Play the [approved reel](assets/reel.mp4). |
+| 1:57–3:00 | Slides 5–8. Explain the callback, price, first prospects, choice of sector and break-even assumption. |
+| 3:00–3:30 | Slide 9. Select Treasury, deploy and connect the authorised line separately. Point out the unsupported personal dialler. |
+| 3:30–4:15 | Open work call, answer, pause, call the directory number and escalate the denial. |
+| 4:15–5:00 | Show the security record. Set incidents to zero in Business case. Restore the example and download the pilot brief. |
+| 5:00–6:00 | Slide 10. Ask for a 15-minute review with treasury and IT. Take questions. |
+
+[Two-minute backup](NeuroCall-Walkthrough.mp4) uses annotated screen captures and two dialogue excerpts. The simulation runs in browser memory. Reset clears the case. No microphone, live model, device manager, payment system or lead database is connected.
+
+## How to sell the pilot
+
+- Start with Nuvama Wealth, 360 ONE and Anand Rathi Wealth. The other seven prospects are on slide 6. These are research targets. No meetings, incident rates or purchase intent are assumed.
+- Send the reel with one question — “Would your team stop a ₹25 lakh payment if the CFO sounded genuine but the call triggered a warning?” Offer the simulator and a 15-minute review.
+- Ask treasury for anonymised payment ranges, exception counts, recoveries and existing callback rules. Ask IT which work line they can authorise. Ask the CFO what would justify a paid trial.
+- Track replies, reviews booked, technically eligible firms, pilots approved and paid conversions separately. The official demo link routes to Neural Defend. Sending leads back to this team would require a separate agreement.
+- Test ₹15,000/month for up to 50 staff and ₹45,000/month for up to 200. Quote larger groups separately. Validate against willingness to pay and actual vendor, implementation and support costs.
+- Example only. One annual loss of ₹25,12,000 after existing controls × 25% extra prevention − ₹1,80,000 software − ₹30,000 review costs = ₹4,18,000 net benefit. Break-even is 8.36% extra prevention. With no residual incidents, the same proposal costs ₹2,10,000. Include setup costs in the annual cost input for year one.
+- Use [research](NeuroCall%20Executive%20Payment%20Fraud%20Research.pdf) and [prior working](NeuroCall-Round-2-Business-Case.pdf) for evidence. The nine alternatives on slide 7 are a proposed comparison. Confirm against the team's original shortlist. Benchmark performance cannot establish incremental loss prevention.
+
+## Proposed 30-day Intune pilot
+
+1. **Days 1–7 · IT and privacy.** Confirm test tenant access, supported Android Enterprise enrolment, approved app package and vendor integration documentation. Agree notice, consent, work-only scope, retention, incident access and a rollback owner. Start with two company test phones and a test group. Exclude personal phones.
+2. **Days 8–14 · IT and vendor.** Add the approved managed app to Intune, assign it as required only to the pilot group and verify installation on each device. Keep installation and audio readiness separate. Connect a vendor-approved work calling app or telephony stream in a test environment. Keep credentials server-side. If no approved stream exists, stop at installation and report coverage unavailable.
+3. **Days 15–23 · Treasury and security.** Use consented test calls with known outcomes. Include genuine urgency, synthetic speech, noise and disconnected audio. Compare identical exercises with and without warnings. Capture alert timing relative to approval, false alarms per genuine call, missed cases, callback completion and extra minutes. Retain minimal case metadata. Preserve ordinary dual approval and directory callbacks even on missed alerts.
+4. **Days 24–30 · CFO decision.** Compare incremental catches and review cost against agreed thresholds. A small exercise tests usability and integration. It cannot establish annual fraud rates. Expand to corporate or banking treasury only after validating the economics and scope. To unwind, disconnect the feed, revoke pilot access, remove required assignments, uninstall the test app through the approved process and verify deletion under the agreed policy.
+
+References for technical review include [NeuroCall](https://neuraldefend.com/platform/neurocall), [Intune assignments](https://learn.microsoft.com/en-us/mem/intune/apps/apps-deploy) and [Android audio input](https://developer.android.com/media/platform/sharing-audio-input).
+
+## Release checklist
+
+- Confirm media rights, benchmark wording and approval for public distribution. Publish this directory to the team's static host with index.html at the root. No build step or API keys. Keep assets and file names intact.
+- Open the public site on a second phone in private browsing. Test audio, escalation, ROI and download. Open the public pitch.html and print all pages to PDF with backgrounds on, margins off and headers off. This gives the PDF public links. Verify slides 4 and 9 from another device.
+- Verify the public repository has contributions from multiple actual teammates. Confirm the public Instagram post tags Neural Defend, upGrad School of Technology and upStart Labs. Submit the five links before the LMS deadline.
