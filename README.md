@@ -8,7 +8,7 @@ Open index.html in a modern browser or serve the extracted directory as a static
 
 - Try both payment decisions. Replay the request with the simulated alert, seek through the sample, call the directory number and escalate.
 - Explore the three incidents and Podonos test results on evidence.html. The 1.55-second marker is an illustrative cue chosen for the demo.
-- Scroll to the calculator. Download a personalised text summary. Deployment opens the separate IT exercise at deployment.html.
+- Scroll to the calculator. The original two bars separate transfer losses from staff time and fees; all financial inputs are scenarios. Open the math details for linked benchmark evidence and download a personalised text summary. Deployment opens the separate IT exercise at deployment.html.
 - The pitch deck and backup video predate the new landing page and show the IT exercise.
 
 ## Run the presentation
@@ -34,7 +34,7 @@ Extract the full folder. Open [pitch.html](pitch.html) in a browser, use the arr
 - Ask treasury for anonymised payment ranges, exception counts, recoveries and existing callback rules. Ask IT which work line they can authorise. Ask the CFO what would justify a paid trial.
 - Track replies, reviews booked, technically eligible firms, pilots approved and paid conversions separately. The official demo link routes to Neural Defend. Sending leads back to this team would require a separate agreement.
 - Test ₹15,000/month for up to 50 staff and ₹45,000/month for up to 200. Quote larger groups separately. Validate against willingness to pay and actual vendor, implementation and support costs.
-- Example only. One annual loss of ₹25,12,000 after existing controls × 25% extra prevention − ₹1,80,000 software − ₹30,000 review costs = ₹4,18,000 net benefit. Break-even is 8.36% extra prevention. With no residual incidents, the same proposal costs ₹2,10,000. Include setup costs in the annual cost input for year one.
+- Example only. ₹25,00,000 annual transfer exposure after recovery × 25% assumed extra prevention − ₹1,80,000 software − ₹30,000 extra reviews = ₹4,15,000 net savings. Retain ₹12,000 in staff response cost even for a held transfer. Total annual cost is ₹25,12,000 without NeuroCall and ₹20,97,000 with it. Break-even is 8.4% extra prevention of transfer losses. At 100% assumed prevention, transfer loss is ₹0 and staff time plus fees remain ₹2,22,000. With no baseline incidents, the proposal costs ₹2,10,000. Include setup costs in the annual cost input for year one.
 - Use [research](NeuroCall%20Executive%20Payment%20Fraud%20Research.pdf) and [prior working](NeuroCall-Round-2-Business-Case.pdf) for evidence. The nine alternatives on slide 7 are a proposed comparison. Confirm against the team's original shortlist. Benchmark performance cannot establish incremental loss prevention.
 
 ## Proposed 30-day Intune pilot
@@ -45,6 +45,14 @@ Extract the full folder. Open [pitch.html](pitch.html) in a browser, use the arr
 4. **Days 24–30 · CFO decision.** Compare incremental catches and review cost against agreed thresholds. A small exercise tests usability and integration. It cannot establish annual fraud rates. Expand to corporate or banking treasury only after validating the economics and scope. To unwind, disconnect the feed, revoke pilot access, remove required assignments, uninstall the test app through the approved process and verify deletion under the agreed policy.
 
 References for technical review include [NeuroCall](https://neuraldefend.com/platform/neurocall), [Intune assignments](https://learn.microsoft.com/en-us/mem/intune/apps/apps-deploy) and [Android audio input](https://developer.android.com/media/platform/sharing-audio-input).
+
+## Calculator evidence and validation
+
+Sources checked 13 December 2026. [Podonos’ November 2026 telephony benchmark](https://www.podonos.com/blog/audio-deepfake-detection-benchmark-telephony-leaderboards) reports Arcas 90M accuracy of 99.60%, a 0.4% false negative rate and a 0.4% false positive rate on 4,524 wideband clips. These are recorded-clip model tests, not measured NeuroCall financial prevention. They do not set the calculator’s prevention input.
+
+[Neural Defend’s contact-centre guide](https://neuraldefend.com/insights/topics/voice-deepfake-detection-for-contact-centers) provides no live NeuroCall accuracy or financial-return figures and says that detection cannot fully prevent fraud. The ₹25 lakh payment, one annual baseline incident, 25% prevention, recovery, staff costs and fee tiers are editable examples. Use customer records, a vendor quote and pilot outcomes for a customer-specific estimate. Keep response time in both paths; the extra review budget is additional to that time.
+
+Run the arithmetic checks with `node --test tests/business-model.test.cjs`. They cover default totals, response costs after a held transfer, zero and full assumed prevention, no incidents, full recovery, zero fees and fractional incident rates. Open index.html to check the existing calculator layout and downloaded report.
 
 ## Release checklist
 
