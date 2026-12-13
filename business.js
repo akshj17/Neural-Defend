@@ -5,7 +5,7 @@
  const fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:2})
  const cash=n=>'₹'+fmt(n)
  const number=id=>get('#'+id).valueAsNumber
- let report='',animation
+ let report,animation
  function replay(){
   if(reduced)return
   animation?.kill()
@@ -33,12 +33,8 @@
   get('#annual').style.setProperty('--roi-color',net>0?'#007659':net<0?'#be1739':'#554d63')
   put('roi-value',(net>0?'+':'')+fmt(roi)+'%')
   put('roi-caption',net===0?'Break-even':cash(Math.abs(net))+(net>0?' net savings':' net shortfall'))
-  report=['NeuroCall | Indian wealth management · simulated payment',get('#scenario').textContent,
-   get('#working').textContent,'Transfer losses only. Investigation costs excluded.',
-   'Demo only · One extra payment stopped in a year. Pricing and returns are unverified.',
-   'Pitch slide 8 · ₹1,80,000 software + ₹30,000 reviews = '+cash(cost)+' assumed annual cost.',
-   cash(loss)+' avoided − '+cash(cost)+' cost = '+fmt(net)+' INR net. Demo ROI = net ÷ cost × 100 = '+fmt(roi)+'%.',
-   ...Array.from(root.querySelectorAll('.evidence a'),a=>a.href)].join('\n')
+  report={payment,recovery,loss,cost,net,roi,
+   sources:Array.from(root.querySelectorAll('.evidence a'),a=>({label:a.textContent.replace(' ↗',''),url:a.href}))}
  }
  function reset(){
   root.querySelectorAll('input[type=range]').forEach(el=>el.value=el.defaultValue)
@@ -54,10 +50,6 @@
  get('#replay-transfer').hidden=reduced
  get('#replay-transfer').onclick=replay
  if(!reduced)ScrollTrigger.create({trigger:get('.board'),start:'top 78%',onEnter:replay})
- get('#download').onclick=()=>{
-  const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}))
-  a.download='NeuroCall-business-case.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
- }
+ get('#download').onclick=()=>businessPDF(report).save('NeuroCall-business-case.pdf')
  reset()
 })()
