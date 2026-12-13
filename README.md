@@ -8,7 +8,7 @@ Open index.html in a modern browser or serve the extracted directory as a static
 
 - Compare the unprotected payment with the protected callback. Replay the request with the simulated alert, seek through the sample, call the directory number and escalate.
 - Explore the three incidents and Podonos test results on evidence.html. The 12.65-second marker is an illustrative cue chosen for the demo.
-- Scroll to the calculator. Compare the vendor payment against the amount recovered. The ₹25 lakh example is fictional. Annual ROI requires independent estimates of all-in cost and additional avoided losses. Leave both blank without evidence. Deployment opens the separate IT exercise at deployment.html.
+- Scroll to the calculator. Compare the vendor payment against the amount recovered. The ₹25 lakh example is fictional. Demo ROI assumes one extra payment stopped per year after recovery and the ₹2.10 lakh annual cost hypothesis from slide 8. It is not a measured return. Deployment opens the separate IT exercise at deployment.html.
 - The pitch deck and backup video predate the new landing page and show the IT exercise.
 
 ## Run the presentation

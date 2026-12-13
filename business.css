@@ -34,14 +34,12 @@ small{display:block;font-size:13px;letter-spacing:0;color:var(--muted);font-weig
  #annual{min-width:0;overflow-wrap:anywhere}
  #annual div{margin:6px 0;color:var(--roi-color);font-weight:600}
  #roi-value{margin-right:6px;font-size:clamp(34px,4vw,52px);line-height:1.15;letter-spacing:-.055em}
- #model label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;color:#504958;font-size:14px}
- #model label:before{content:"";width:10px;height:10px;border-radius:50%;background:#c51032;flex:none}
- #model label[for=avoided]:before{background:#007659}
- #model input{width:49%;margin:0 0 0 auto;padding:6px 10px;border-radius:10px;appearance:textfield;text-align:right;font-weight:600;color:#171220}
- #model input::-webkit-inner-spin-button{appearance:none}
- #model input:invalid:not(:placeholder-shown){border-color:#be1937}
+ .roi-label{display:flex;align-items:center;gap:6px;color:#504958;font-size:14px}
+ .roi-label b{margin-left:auto;color:#171220}
+ .roi-label:before{content:"";width:10px;height:10px;border-radius:50%;background:#c51032;flex:none}
+ .roi-track+.roi-label:before{background:#007659}
  .roi-track{margin-top:7px;background:#f3eff8;height:16px;border-radius:24px;overflow:hidden}
- #model .roi-track+label{margin-top:14px}
+ .roi-track+.roi-label{margin-top:14px}
  .roi-track div{height:100%;border-radius:inherit;width:0;box-shadow:inset 0 2px 2px #fff6,inset 0 -2px 4px #39007b30}
  #cost-bar{background:linear-gradient(90deg,#ff8798,#c51032)}
  #benefit-bar{background:linear-gradient(90deg,#56d3ab,#007659)}

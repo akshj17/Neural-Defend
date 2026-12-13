@@ -16,7 +16,13 @@
   const net=avoided-cost
   return {net,roi:net/cost*100}
  }
- const model={annualCase,annualReturn,transferLoss}
+ // Pitch slide 8 assumes one extra intercepted transfer and equal investigation costs.
+ function demoCase(payment,recovery){
+  const cost=180000+30000
+  const loss=transferLoss(payment,recovery)
+  return {cost,loss,...annualReturn(cost,loss)}
+ }
+ const model={annualCase,annualReturn,transferLoss,demoCase}
  if(typeof module==='object'&&module.exports)module.exports=model
  else root.NeuroCallBusinessModel=model
 })(globalThis)

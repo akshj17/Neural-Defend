@@ -85,3 +85,13 @@ test('annual returns need independent inputs, including an explicit zero for no 
  assert.deepEqual(annualReturn(100,100),{net:0,roi:0})
  assert.deepEqual(annualReturn(100,120),{net:20,roi:20})
 })
+
+test('demo ROI tracks payment and recovery against the pitch cost',()=>{
+ const {demoCase}=require('../business-model.js')
+ const example=demoCase(2500000,0)
+ assert.equal(example.cost,210000)
+ assert.equal(example.net,2290000)
+ assert.equal(example.roi.toFixed(2),'1090.48')
+ assert.equal(demoCase(300000,30).roi,0)
+ assert.equal(demoCase(2500000,100).roi,-100)
+})
