@@ -39,7 +39,17 @@ p{color:var(--muted);font-size:clamp(16px,1.32vw,21px);max-width:42ch;margin:22p
 .visual{position:relative;text-align:center;--tone:#8000ed;--tint:#f1e7ff}
 .visual[data-mode=warn]{--tone:#ac5000;--tint:#fff1cf}
 .visual[data-mode=safe]{--tone:#007456;--tint:#dcfff4}
-.visual[data-mode=loss]{--tone:#c72649;--tint:#ffebee}
+.hero:has(.visual[data-mode=danger]){--danger:#c51226}
+.visual[data-mode=danger] #wave:before{content:"";position:absolute;inset:-65% -24%;pointer-events:none;background:radial-gradient(ellipse closest-side,#ff253519,transparent)}
+.hero:has(.visual[data-mode=danger]) h1{color:var(--danger)}
+.visual[data-mode=danger]{--tone:var(--danger);--tint:#ffe3e6;accent-color:var(--tone)}
+.visual[data-mode=danger] #signal{background:var(--tone);color:white;box-shadow:0 5px 20px #d20a2330}
+.visual[data-mode=danger] #signal i{background:white;--tone:white}
+.visual[data-mode=danger] .risk-label{color:var(--tone)}
+.visual[data-mode=danger] .risk-track{background:var(--tint)}
+.visual[data-mode=danger] #rods i:after{background:linear-gradient(#e21c3675,transparent)}
+.visual[data-mode=danger] #rods:before{background:radial-gradient(ellipse,#ff233840,transparent 70%)}
+.visual[data-mode=danger] #wave:not(.glass) #rods i{background:linear-gradient(90deg,#a10620,#ff878b 10%,#f52432 36%,#be071c 78%,#ff969d 98%)}
 #signal{position:absolute;top:-12%;left:50%;transform:translateX(-50%);white-space:nowrap;width:max-content;padding:.46em 1em;gap:.6em;background:var(--tint);border-radius:50px;font-size:clamp(15px,1.42vw,25px);font-weight:600;letter-spacing:-.03em;z-index:2}
 #signal i{width:.72em;height:.72em;border-radius:100%;background:var(--tone);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--tone) 10%,transparent)}}
@@ -93,7 +103,7 @@ nav.open{position:absolute;top:100%;left:0;width:100%;display:grid;background:wh
 nav.open a{font-size:16px;padding:10px}
 }
 @media(max-width:360px){.brand{font-size:19px}.brand span{gap:2px}header .pill{font-size:12px;padding:9px 10px;gap:4px}h1{font-size:11.6vw}}
-.visual:not([data-mode=""]) #wave:not(.glass) #rods i:nth-child(11){background:linear-gradient(90deg,#faf5ff,var(--tone),var(--tone),white)}
+.visual:is([data-mode=warn],[data-mode=safe]) #wave:not(.glass) #rods i:nth-child(11){background:linear-gradient(90deg,#faf5ff,var(--tone),var(--tone),white)}
 
 .call-copy{min-width:0;position:relative;z-index:2}
 .rounds{display:inline-flex;max-width:100%;padding:4px;border-radius:28px;background:#f3eefb;margin-bottom:22px}

@@ -93,7 +93,7 @@ function showRisk(seconds){
 }
 function warning(seconds){
  stage='warning'
- draw('Possible cloned voice.',caption('call',seconds),'High risk · Verify caller',btn('pause-payment','Pause payment')+btn('inspect','Replay audio',true),'warn','Simulated alert · Pause ₹25 lakh and call the CFO')
+ draw('Possible cloned voice.',caption('call',seconds),'High risk · Verify caller',btn('pause-payment','Pause payment')+btn('inspect','Replay audio',true),'danger','Simulated alert · Pause ₹25 lakh and call the CFO')
 }
 function protectedReplay(offset=0){
  $('#risk').hidden=false
@@ -133,7 +133,7 @@ function go(next,offset=0){
  if(next==='choose')draw('Release ₹25 lakh?','The caller said approval would follow by email.','Call ended',btn('proceed','Proceed with payment'))
  if(next==='proceed'){
   firstPaid=true
-  draw('₹25 lakh sent<br>to an impostor.','The same call will replay with NeuroCall in a moment.','Transfer complete',btn('rewind','Watch with NeuroCall'),'loss')
+  draw('₹25 lakh sent<br>to an impostor.','The same call will replay with NeuroCall in a moment.','Transfer complete',btn('rewind','Watch with NeuroCall'),'danger')
   autoReplay=setTimeout(()=>go('rewind'),3500)
  }
  if(next==='pause-payment')draw('Payment paused.','Verify the request on the CFO’s saved company number.','₹25 lakh on hold',btn('callback',phone+'Call CFO'),'warn','Company directory · Simulated callback')

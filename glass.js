@@ -67,11 +67,13 @@ function glassRenderer(canvas){
   if(canvas.width!==w){canvas.width=w;canvas.height=Math.round(w/2.48);gl.viewport(0,0,w,canvas.height)}
   gl.clear(gl.COLOR_BUFFER_BIT)
   gl.uniform1f(light,shift)
+  const danger=mode==='danger'
+  const center=mode==='warn'?[1,.51,.025]:mode==='safe'?[.01,.68,.46]:null
+  if(danger)gl.uniform3fv(tone,[.84,.018,.07])
   for(const b of bars){
-   const c=({warn:[1,.51,.025],safe:[.01,.68,.46],loss:[.97,.03,.15]})[mode]
-   gl.uniform3fv(tone,b.idx===0&&c?c:[.49,.005,.93])
+   if(!danger)gl.uniform3fv(tone,b.idx===0&&center?center:[.49,.005,.93])
    gl.uniform1f(rad,b.w)
-   gl.uniform3f(s,b.x,b.tint,b.h/b.w/2.48)
+   gl.uniform3f(s,b.x,danger?1:b.tint,b.h/b.w/2.48)
    gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
   }
  }
