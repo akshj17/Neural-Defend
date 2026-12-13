@@ -122,8 +122,6 @@ function go(next,offset=0){
   $('#review output').value=alertTime
  }
  $('#risk').hidden=$('#review').hidden=true
- const callStatus={start:'Example',answer:'Call in progress',proceed:'Paid in demo',choose:'Call ended',rewind:'Payment pending','pause-payment':'On hold in demo'}
- if(callStatus[next])$('#call-state').textContent=callStatus[next]
  if(next==='start')draw('Would you bet<br>₹25 lakh on<br>this voice?','','CFO calling',btn('answer',phone+'Answer call'),'','First, take the call without NeuroCall.')
  if(next==='answer'||next==='rewind'){
   draw('₹25,00,000',caption('call',offset),protectedCall?'Analysing voice':'CFO · Connected','','',protectedCall?'Same recording · Simulated detection':'Simulated call · No real payment')

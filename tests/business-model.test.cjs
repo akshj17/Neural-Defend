@@ -62,3 +62,11 @@ test('fractional annual incident rates apply recovery before prevention',()=>{
  assert.equal(result.after,234300)
  assert.equal(result.net,-194000)
 })
+
+test('one intercepted ₹50 lakh transfer covers the example annual cost 25 times',()=>{
+ const result=annualCase({...example,payment:5000000,prevention:100,software:50*4000,reviews:0})
+ assert.equal(result.cost,200000)
+ assert.equal(result.net,4800000)
+ assert.equal(result.roi,2400)
+ assert.equal(result.avoided/result.cost,25)
+})

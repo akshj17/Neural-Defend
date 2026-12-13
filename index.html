@@ -61,56 +61,50 @@
 </div>
 </section>
 <section id="business" class="chapter" aria-labelledby="case-title">
-<div class="case-head">
-<div><small>02 / Illustrative business case</small><h2 id="case-title">What could you save?</h2></div>
-<div class="case-actions"><button id="restore">↺ Reset</button><button class="pill" id="download">Download business case ↓</button></div>
+<svg style="display:none"><symbol id="bank" viewBox="0 0 24 24"><path d="M2 9L12 3 22 9ZM3 21H21M6 12V18M12 12V18M18 12V18"/></symbol><symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21Q4 14 12 14T20 21"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2L21 6V11Q21 18 12 22Q3 18 3 11V6ZM8 12L11 15 16 9"/></symbol></svg>
+<div class="grid"><section>
+<small class="kicker">02 &nbsp; / &nbsp; ILLUSTRATIVE BUSINESS CASE</small>
+<h2 id="case-title">How much stays<br> in the account?</h2>
+<div class="tabs"><button>Wealth management</button><button>Private banking</button><button>Payment processing</button></div>
+<p id="scenario"></p>
+<label><span class="line">Transfer amount <output id="amount"></output></span><input type="range" min="1" max="100" value="50" id="payment" aria-label="Transfer amount in lakh rupees"></label>
+<label><span class="line">Employees protected <output id="people"></output></span><input type="range" min="5" max="250" value="50" step="5" id="staff" aria-label="Employees protected"></label>
+</section>
+<section class="stage">
+<div class="modes"><button>Without NeuroCall</button><button>With NeuroCall</button></div>
+<div class="paper" aria-live="polite"><div class="line meta">DEMO RECEIPT<span>NC–0251</span></div>
+<div class="seal"><svg viewBox="0 0 24 24"><path class="shield" d="M12 2L21 6V11Q21 18 12 22Q3 18 3 11V6ZM8 12L11 15 16 9"/><path class="arrow" d="M5 19L19 5M6 5H19V18"/></svg></div>
+<div id="status"></div><b id="value"></b><small id="caption"></small>
+<hr>
+<div class="line"><span>Transfer requested</span><b id="requested"></b></div>
+<div class="line"><span>Money sent</span><b id="sent"></b></div>
+<div class="line"><span>Money retained</span><b id="held"></b></div>
+<div id="detail"></div></div></section></div>
+
+<div class="compare-head"><h3>One fake call. Two outcomes.</h3><button id="replay-transfer">↻ Replay transfer</button></div>
+<div class="board">
+<div class="row"><div class="desc">Without NeuroCall<small>Payment sent</small></div><div class="rail" aria-hidden="true"><span class="start"><svg><use href="#bank"/></svg></span><span class="coin">₹</span><span><svg><use href="#person"/></svg></span></div><div class="result"><div class="sum"></div><small>Potential loss</small></div></div>
+<div class="row"><div class="desc">With NeuroCall<small>Paused and verified</small></div><div class="rail" aria-hidden="true" style="--reach:50%"><span class="start"><svg><use href="#bank"/></svg></span><span class="coin">₹</span><span class="guard"><svg><use href="#shield"/></svg></span><span class="off"><svg><use href="#person"/></svg></span></div><div class="result"><div class="sum"></div><small>Loss prevented</small></div></div>
 </div>
-<div class="desk">
-<div class="settings pane">
-<div class="spread"><h3>One fake call</h3><span id="call-state">Example</span></div>
-<label class="item" for="transfer">Payment at risk <output id="amount"></output></label>
-<input type="range" id="transfer" min="100000" max="10000000" step="100000" value="2500000">
-<div class="presets"><button data-size="500000">₹5 lakh</button><button data-size="2500000">₹25 lakh</button><button data-size="10000000">₹1 crore</button></div>
-<div class="pair">
-<div><span>If paid</span><b id="paid"></b></div>
-<div><span>If held</span><b>₹0</b></div>
-</div>
-<div class="fine">Transfer loss after recovery, before staff time.</div>
-<label class="item" for="incidents">Baseline scams per year <output id="freq"></output></label>
-<input id="incidents" type="range" min="0" max="5" value="1" step=".1">
-<label class="item" for="prevent">Assumed extra prevention <output id="rate"></output></label>
-<input id="prevent" type="range" min="0" max="100" step="1" value="25">
-<div class="fine">Scenario assumption beyond existing checks. Detection accuracy is not a savings rate; 100% is not a guarantee.</div>
-</div>
-<div class="balance pane" id="impact">
-<div class="spread"><h3 id="outcome">Estimated annual net savings</h3><span id="roi"></span></div>
-<strong id="net"></strong>
-<div id="comparison">
-<div class="item">Without NeuroCall · total cost <b id="current"></b></div>
-<div class="track"><i id="before"></i><i id="baseline-costs"></i></div>
-<div class="item">With NeuroCall · total cost <b id="afterTotal"></b></div>
-<div class="track"><i id="remaining"></i><i id="fees"></i></div>
-<div class="legend"><span>Transfer losses</span><span>Staff time &amp; fees</span></div>
-</div>
-<div id="threshold" aria-live="polite"></div>
-</div>
-<div class="workings pane">
-<details id="details"><summary>See the math &amp; edit costs <span id="costSummary"></span></summary>
+<div class="stats"><div><small>Annual protection cost</small><b id="cost"></b></div><div><small>Net annual savings</small><b id="net"></b></div><div><small>Annual ROI</small><b id="roi"></b></div><div><small>Protected per ₹1 spent</small><b id="multiple"></b></div></div>
+<div class="noteBox" id="tip"></div>
+
+<small id="assumption"></small>
+<details id="details">
+<summary>See the math &amp; edit annual assumptions</summary>
 <form id="model">
-<label>Protected employees<input id="staff" type="number" value="50" min="1" max="1000000" required></label>
+<label>Annual fee per employee (₹)<input id="rate" type="number" min="1" max="1000000" value="4000" required></label>
+<label>Fraud losses per year without NeuroCall<input id="incidents" type="number" min="0" max="100" value="1" required></label>
+<label>Share prevented in this scenario (%)<input id="prevent" type="number" min="0" max="100" value="100" required></label>
 <label>Amount recovered (%)<input id="recovery" type="number" value="0" min="0" max="100" step="any" required></label>
 <label>Staff hours per incident (even if held)<input id="hours" type="number" value="8" min="0" max="10000" step="any" required></label>
 <label>Cost per hour (₹)<input id="hourly" type="number" value="1500" min="0" max="1000000" required></label>
-<label>Annual software fee (₹)<input id="software" type="number" value="180000" min="0" max="1000000000" placeholder="Enter annual quote" required></label>
-<label>Annual review cost (₹)<input id="reviews" type="number" value="30000" min="0" max="1000000000" required></label>
+<label>Annual review cost (₹)<input id="reviews" type="number" value="0" min="0" max="1000000000" required></label>
 </form>
-<div class="fine">Example budgets, not a vendor quote: up to 50 staff ₹15,000/month, up to 200 ₹45,000/month. Above 200, enter a quote. Replace the incident rate, recovery, staff time and costs with your own records.</div>
-<div class="fine" id="calculator-evidence">Published evidence, checked 13 December 2026: Arcas 90M scored 99.60% accuracy on 4,524 wideband test clips; 0.4% of synthetic clips were missed and 0.4% of genuine clips were flagged. <a href="https://www.podonos.com/blog/audio-deepfake-detection-benchmark-telephony-leaderboards" target="_blank" rel="noopener">Podonos, November 2026 ↗</a>. These are model test results. <a href="https://neuraldefend.com/insights/topics/voice-deepfake-detection-for-contact-centers" target="_blank" rel="noopener">Neural Defend’s guide ↗</a> provides no live NeuroCall accuracy or financial-return figures. Annual prevention and savings here remain scenario estimates.</div>
 <div id="working"></div>
+<div class="fine" id="calculator-evidence">Published evidence, checked 13 December 2026: Arcas 90M scored 99.60% accuracy on 4,524 wideband test clips; 0.4% of synthetic clips were missed and 0.4% of genuine clips were flagged. <a href="https://www.podonos.com/blog/audio-deepfake-detection-benchmark-telephony-leaderboards" target="_blank" rel="noopener">Podonos, November 2026 ↗</a>. These are model test results. <a href="https://neuraldefend.com/insights/topics/voice-deepfake-detection-for-contact-centers" target="_blank" rel="noopener">Neural Defend’s guide ↗</a> provides no live NeuroCall accuracy or financial-return figures. Annual prevention and savings here remain scenario estimates.</div>
 </details>
-</div>
-</div>
-<div class="case-foot">Example inputs, not recorded NeuroCall customer savings. <a href="evidence.html">Explore reported cases ↗</a></div>
+<div class="case-actions"><button id="restore">↺ Reset</button><a href="evidence.html">Explore reported cases ↗</a><button class="pill" id="download">Download business case ↓</button></div>
 </section>
 <section class="chapter" id="pilot">
 <div><small>03 / Deployment</small><h2>Start with one<br>treasury line.</h2>
