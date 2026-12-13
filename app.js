@@ -4,7 +4,7 @@ $('.wave').innerHTML=logo
 const art='<svg class="art" viewBox="0 0 700 400" preserveAspectRatio="none" aria-hidden="true">'+Array.from({length:46},(_,i)=>'<path d="M-10 '+(170+i*3)+' Q76 '+(-15+4*i)+' 157 '+(174+i*1.3)+' T355 180 T530 '+(187+i*1.5)+' Q610 '+(350-i*3)+' 720 '+(125+i*3)+'" stroke="hsl('+(249+i*.5)+' 100% '+(55+27*Math.sin(i/14))+'%)" stroke-width="'+(i%9?1:2)+'" fill="none"/>').join('')+'</svg>'
 let state,tab,timer,player
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n)
-const defaults=[50,2500000,1,0,12000,25,180000,30000]
+const defaults=['','']
 let values
 function reset(){stop();state={team:0,policy:0,selected:[0,1],installed:[],connected:[],phase:0};values=[...defaults];go(0)}
 function stop(){clearTimeout(timer);player?.pause()}
@@ -47,30 +47,25 @@ l='<h2>Security dashboard</h2><p>'+team+' · current simulation</p>'+metrics([['
 cta=button('Calculate business impact →','roi')+button('Return to work call','call',false)
 r='<section class="card night"><h2>Incident record</h2><p>'+policies[s.policy]+'</p>'+metrics([['Flagged exposure',money(flagged?2500000:0)],['Payment',ph>=3?'On hold':ph?'Pending':'No request']])+'<h3>'+who+'</h3><p>'+(ph>=5?'Directory callback complete. The CFO denied the request.':flagged?'Possible synthetic speech. Independent verification required.':'No alert recorded yet.')+'</p><p>'+(review?'Security review open.':ph>=2?'Awaiting employee escalation.':'Start the work call to test the policy.')+'</p><p>Exposure is the requested transfer amount. Avoided loss depends on what existing controls would have caught.</p></section>'
 }else{
-l='<h2>What could one call cost?</h2><p>Illustrative annual model. Edit any assumption.</p><div class="fields">'+['Protected employees','Transfer value (₹)','Successful incidents / year','Recovered (%)','Response cost / incident (₹)','Extra prevention (%)','Annual software fee (₹)','Extra reviews / year (₹)'].map((x,j)=>'<label>'+x+'<input type="number" data-field="'+j+'" value="'+values[j]+'" min="'+(j===0?1:0)+'" max="'+([3,5].includes(j)?100:1e10)+'" step="'+(j===0?1:'any')+'"></label>').join('')+'</div><small class="min">Count only incidents that would pass existing controls. Extra prevention is a scenario assumption, independent of benchmark accuracy.</small><details><summary>Working and pricing assumptions</summary><p>Loss = unrecovered transfer + response cost. Annual exposure = loss × incidents. Net benefit = exposure × extra prevention − software − reviews. ROI divides net benefit by total cost.</p><p>Example response cost = 8 hours × ₹1,500. Proposed pricing only. Up to 50 employees ₹15,000/month, up to 200 ₹45,000/month. Above 200 enter a custom fee.</p></details>'
-cta=button('Restore example','restore',false)
+l='<h2>Would protection pay for itself?</h2><p>Use your annual quote, implementation and review costs. Estimate only additional losses avoided beyond existing checks after recoveries. The simulated call cannot establish annual savings.</p><div class="fields">'+['All-in annual cost (₹)','Additional annual losses avoided (₹)'].map((x,j)=>'<label>'+x+'<input type="number" data-field="'+j+'" value="'+values[j]+'" min="'+(j===0?1:0)+'" max="1000000000000" required></label>').join('')+'</div>'
+cta=button('Clear estimates','restore',false)
 r='<section class="card night"><h2>Annual business case</h2><div id="results" aria-live="polite"></div><div class="actions">'+button('Download 30-day pilot brief','brief')+'<a class="button" target="_blank" rel="noopener" href="https://neuraldefend.com/platform/neurocall">Request a pilot with Neural Defend ↗</a><small class="min">Select Request NeuroCall demo on the official page. Ask for a 15-minute treasury review.</small></div></section>'
 }
 app.innerHTML='<section class="card">'+l+'<div class="actions">'+cta+'</div></section>'+r
 if(tab===3)calc()
 }
 function calc(){
-const fields=[...document.querySelectorAll('[data-field]')],invalid=fields.some(el=>!el.value||!el.validity.valid)
-$('[data-action=brief]').disabled=invalid
-if(invalid){$('#results').innerHTML='<p>Enter valid non-negative values, percentages up to 100 and at least one employee. Enter a custom quote above 200 employees.</p>';return}
-values=fields.map(e=>+e.value)
-let [n,v,f,r,h,p,a,b]=values,loss=v*(1-r/100)+h,risk=f*loss,saved=risk*p/100,cost=a+b,net=saved-cost
-const rows=[['One incident',money(loss)],['Annual exposure',money(risk)],['Potential savings',money(saved)],['Annual cost',money(cost)],['Net benefit',money(net)],['ROI',cost?(net/cost*100).toFixed(1)+'%':'Undefined']]
-let msg=cost===0?'No cost entered.':risk===0?'No exposure to offset costs.':'Break-even requires '+(cost/risk*100).toFixed(1)+'% extra prevention.'+(cost>risk?' This exceeds current exposure.':'')
-$('#results').innerHTML=metrics(rows)+'<p>'+msg+'</p><small>Compare callback completion, review time and incremental detections during the pilot. No guaranteed savings.</small>'
-return ['NeuroCall | 30-day discovery pilot',teams[state.team]+' • '+n+' employees in financial model',policies[state.policy],'Proposed pilot for one authorised work line. CFO sponsor, IT and security reviewers.','Simulation only. No live device or banking connection.',...fields.map(x=>x.parentElement.textContent+' = '+x.value),...rows.map(x=>x.join('  ')),msg,'Week 1 — approve scope and enrol test devices. Week 2 — validate authorised stream. Week 3 — test consented examples. Week 4 — review alert timing, false positives, review costs and incremental catches.','Request a 15-minute fit check at https://neuraldefend.com/platform/neurocall'].join('\n')
+const fields=[...document.querySelectorAll('[data-field]')]
+values=fields.map(field=>field.value)
+const [cost,avoided]=fields.map(field=>field.valueAsNumber)
+const result=fields.every(field=>field.validity.valid)&&NeuroCallBusinessModel.annualReturn(cost,avoided)
+const rows=result?[['Annual cost',money(cost)],['Additional losses avoided',money(avoided)],['Estimated net savings',money(result.net)],['Estimated ROI',result.roi.toFixed(1)+'%']]:[]
+const msg=result?'ROI = (additional avoided losses − cost) ÷ cost × 100.':'Enter your annual cost and avoided losses to calculate ROI. You can download a pilot brief without estimates.'
+$('#results').innerHTML=metrics(rows)+'<p>'+msg+'</p><small>Track callback completion, added reviews and cases missed by existing checks.</small>'
+return ['NeuroCall | 30-day discovery pilot',teams[state.team],policies[state.policy],'Simulation only. Proposed pilot for one authorised work line.',...rows.map(x=>x.join('  ')),msg,'Week 1 — approve scope and enrol test devices. Week 2 — validate authorised stream. Week 3 — test consented examples. Week 4 — review alert timing, false positives, review costs and incremental catches.','Request a 15-minute fit check at https://neuraldefend.com/platform/neurocall'].join('\n')
 }
 document.addEventListener('input',e=>{
-let x=e.target,k=x.dataset
-if(k.field!=null){
-if(+k.field===0){let n=+x.value;$('[data-field="6"]').value=n<=50?180000:n<=200?540000:''}
-calc()
-}
+ if(e.target.dataset.field!=null)calc()
 })
 document.onchange=e=>{
 let x=e.target,n=x.dataset.id

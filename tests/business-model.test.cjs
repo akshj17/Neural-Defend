@@ -70,3 +70,18 @@ test('one intercepted ₹50 lakh transfer covers the example annual cost 25 time
  assert.equal(result.roi,2400)
  assert.equal(result.avoided/result.cost,25)
 })
+
+test('the call shows unrecovered principal only',()=>{
+ const {transferLoss}=require('../business-model.js')
+ assert.equal(transferLoss(2500000,0),2500000)
+ assert.equal(transferLoss(2500000,20),2000000)
+ assert.equal(transferLoss(2500000,100),0)
+})
+
+test('annual returns need independent inputs, including an explicit zero for no benefit',()=>{
+ const {annualReturn}=require('../business-model.js')
+ for(const pair of [[0,100],[NaN,100],[100,NaN],[100,-1],[100,undefined]])assert.equal(annualReturn(...pair),null)
+ assert.deepEqual(annualReturn(100,0),{net:-100,roi:-100})
+ assert.deepEqual(annualReturn(100,100),{net:0,roi:0})
+ assert.deepEqual(annualReturn(100,120),{net:20,roi:20})
+})

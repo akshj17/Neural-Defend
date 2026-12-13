@@ -140,7 +140,7 @@ function go(next,offset=0){
   play('reply',()=>go('denied'),seconds=>syncCaption('reply',seconds))
  }
  if(next==='denied')draw('Request denied.','The CFO confirmed the request was fake. The payment stays on hold.','Callback complete',btn('escalated','Escalate to security →'),'safe')
- if(next==='escalated')draw('₹25 lakh on hold.',!firstPaid?'You paused the payment and verified the request with the CFO.':'Without NeuroCall, you sent the payment. This time the warning prompted a callback before release.','Security notified','<a class="pill" href="#business">Estimate your ROI ↓</a>'+btn('start','Try again',true),'safe','Simulated escalation · No real payment')
+ if(next==='escalated')draw('₹25 lakh on hold.',!firstPaid?'You paused the payment and verified the request with the CFO.':'Without NeuroCall, you sent the payment. This time the warning prompted a callback before release.','Security notified','<a class="pill" id="call-impact" href="#business">See what the callback prevented ↓</a>'+btn('start','Try again',true),'safe','Simulated escalation · No real payment')
 }
 $('#words').onclick=e=>{
  const b=e.target.closest('button')

@@ -6,9 +6,9 @@
 
 Open index.html in a modern browser or serve the extracted directory as a static site. All fonts, audio, GSAP and ScrollTrigger are local. See [GSAP licence](https://gsap.com/standard-license). WebGL renders the capsule reflections, with a CSS fallback. Recorded amplitudes in glass.js drive the animation. No microphone or API key is needed.
 
-- Try both payment decisions. Replay the request with the simulated alert, seek through the sample, call the directory number and escalate.
-- Explore the three incidents and Podonos test results on evidence.html. The 1.55-second marker is an illustrative cue chosen for the demo.
-- Scroll to the calculator. The original two bars separate transfer losses from staff time and fees; all financial inputs are scenarios. Open the math details for linked benchmark evidence and download a personalised text summary. Deployment opens the separate IT exercise at deployment.html.
+- Compare the unprotected payment with the protected callback. Replay the request with the simulated alert, seek through the sample, call the directory number and escalate.
+- Explore the three incidents and Podonos test results on evidence.html. The 12.65-second marker is an illustrative cue chosen for the demo.
+- Scroll to the calculator. Compare the vendor payment against the amount recovered. The ₹25 lakh example is fictional. Annual ROI requires independent estimates of all-in cost and additional avoided losses. Leave both blank without evidence. Deployment opens the separate IT exercise at deployment.html.
 - The pitch deck and backup video predate the new landing page and show the IT exercise.
 
 ## Run the presentation
@@ -22,7 +22,7 @@ Extract the full folder. Open [pitch.html](pitch.html) in a browser, use the arr
 | 1:57–3:00 | Slides 5–8. Explain the callback, price, first prospects, choice of sector and break-even assumption. |
 | 3:00–3:30 | Slide 9. Select Treasury, deploy and connect the authorised line separately. Point out the unsupported personal dialler. |
 | 3:30–4:15 | Open work call, answer, pause, call the directory number and escalate the denial. |
-| 4:15–5:00 | Show the security record. Set incidents to zero in Business case. Restore the example and download the pilot brief. |
+| 4:15–5:00 | Show the security record. Show the payment at risk and download the pilot brief. Leave annual ROI blank unless you have buyer data. |
 | 5:00–6:00 | Slide 10. Ask for a 15-minute review with treasury and IT. Take questions. |
 
 [Two-minute backup](NeuroCall-Walkthrough.mp4) uses annotated screen captures and two dialogue excerpts. The simulation runs in browser memory. Reset clears the case. No microphone, live model, device manager, payment system or lead database is connected.

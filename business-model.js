@@ -1,7 +1,8 @@
 // Scenario arithmetic only. Detection benchmark scores are not loss-prevention rates.
 ;((root)=>{
+ function transferLoss(payment,recovery){return payment*(1-recovery/100)}
  function annualCase({payment,count,prevention,recovery,hours,hourly,software,reviews}){
-  const loss=payment*(1-recovery/100)
+  const loss=transferLoss(payment,recovery)
   const annualTransfers=loss*count,response=hours*hourly*count
   const current=annualTransfers+response,cost=software+reviews
   const avoided=annualTransfers*prevention/100,remaining=annualTransfers-avoided
@@ -10,6 +11,12 @@
   return {loss,annualTransfers,response,current,cost,avoided,remaining,operating,after,net,
    roi:cost?net/cost*100:null,breakEven:annualTransfers?cost/annualTransfers*100:null}
  }
- if(typeof module==='object'&&module.exports)module.exports={annualCase}
- else root.NeuroCallBusinessModel={annualCase}
+ function annualReturn(cost,avoided){
+  if(!Number.isFinite(cost)||cost<=0||!Number.isFinite(avoided)||avoided<0)return null
+  const net=avoided-cost
+  return {net,roi:net/cost*100}
+ }
+ const model={annualCase,annualReturn,transferLoss}
+ if(typeof module==='object'&&module.exports)module.exports=model
+ else root.NeuroCallBusinessModel=model
 })(globalThis)
