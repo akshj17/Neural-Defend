@@ -24,8 +24,8 @@ Extract the full folder. Open [pitch.html](pitch.html) in a browser, use the arr
 | Clock | Cue |
 | --- | --- |
 | 0:00–0:35 | Slides 1–3. Would you trust that voice with ₹25 lakh? Identify the CFO, treasury user and cost of a completed transfer. |
-| 0:35–1:57 | Play the [approved reel](assets/reel.mp4). |
-| 1:57–3:00 | Slides 5–8. Explain the callback, price, first prospects, choice of sector and break-even assumption. |
+| 0:35–1:40 | Play the [65-second reel](assets/reel.mp4). |
+| 1:40–3:00 | Slides 5–8. Explain the callback, price, first prospects, choice of sector and break-even assumption. |
 | 3:00–3:30 | Slide 9. Select Treasury, deploy and connect the authorised line separately. Point out the unsupported personal dialler. |
 | 3:30–4:15 | Open work call, answer, pause, call the directory number and escalate the denial. |
 | 4:15–5:00 | Show the security record. Review the incident and download the pilot brief. Use the cost calculator for the illustrative payment comparison. |
