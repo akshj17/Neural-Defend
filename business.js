@@ -30,7 +30,15 @@
   const threshold=get('#budget').validity.valid?'Break-even requires '+cash(cost)+' in additional avoided losses per year. ':''
   const annual=result?('Your annual estimate · '+cash(avoided)+' avoided − '+cash(cost)+' cost = '+cash(result.net)+' net. ROI = net ÷ cost × 100 = '+fmt(result.roi)+'%. '+threshold):
    threshold+'Enter a positive annual cost and a non-negative avoided loss to estimate ROI.'
-  put('annual',annual)
+  const max=result?Math.max(cost,avoided):1
+  get('#cost-bar').style.width=(result?100*cost/max:0)+'%'
+  get('#benefit-bar').style.width=(result?100*avoided/max:0)+'%'
+  const net=result?result.net:0
+  get('#annual').style.setProperty('--roi-color',net>0?'#007659':net<0?'#be1739':'#554d63')
+  put('roi-value',result?(net>0?'+':'')+fmt(result.roi)+'%':'—')
+  put('roi-caption',result?(net===0?'Break-even':cash(Math.abs(net))+(net>0?' net savings':' net shortfall')):
+   !get('#budget').validity.valid&&get('#budget').value?'Enter a cost above ₹0.':
+   get('#budget').validity.valid?'Break-even at '+cash(cost)+' avoided.':'Enter both annual amounts.')
   report=['NeuroCall | Indian wealth management · simulated payment',get('#scenario').textContent,
    get('#working').textContent,'Transfer losses only. Investigation costs excluded.',
    result?annual:'Annual ROI unavailable without cost and avoided-loss data.',

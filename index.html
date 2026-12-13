@@ -77,17 +77,24 @@
 <div class="row"><div class="desc">With NeuroCall<small>Paused for a callback</small></div><div class="rail" aria-hidden="true" style="--reach:50%"><span class="start"><svg><use href="#bank"/></svg></span><span class="coin">₹</span><span class="guard"><svg><use href="#shield"/></svg></span><span class="off"><svg><use href="#person"/></svg></span></div><div class="result"><div class="sum"></div><small>Loss prevented</small></div></div>
 </div>
 <div class="noteBox" id="working" aria-live="polite"></div>
-<small>Fictional transfer. Adjust the amount and recovery to test your own scenario. The calculation excludes investigation costs, which can arise either way.</small>
-<p class="evidence"><b>Why this matters in India</b> · <a href="https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784288188963.pdf" target="_blank" rel="noopener">SEBI’s July 2026 warning ↗</a> describes executive impersonation by voice cloning. In a separate Mumbai case, police alleged that a company transferred over ₹10 crore across 63 accounts. <a href="https://www.indiatoday.in/cities/delhi/story/ai-voice-cloning-fraud-delhi-police-arrest-five-rs-10-crore-mumbai-company-scam-2928485-2026-06-17" target="_blank" rel="noopener">India Today ↗</a></p>
-<details id="details">
-<summary>Would protection pay for itself? Calculate annual ROI</summary>
-<p>Use the same year for both figures. Include software, setup and added review costs. Count only losses your team could have avoided beyond its existing checks, after recoveries.</p>
-<small>The call above cannot establish a yearly saving. Get a <a href="https://neuraldefend.com/platform/neurocall" target="_blank" rel="noopener">vendor quote ↗</a> and measure the additional benefit in a pilot.</small>
-<form id="model">
-<label>All-in annual cost (₹)<input id="budget" type="number" min="1" max="1000000000000" placeholder="Enter your cost" required></label>
-<label>Additional annual losses avoided (₹)<input id="avoided" type="number" min="0" max="1000000000000" placeholder="Enter your estimate" required></label>
+<form id="model" aria-label="Annual ROI calculator">
+<div id="annual" aria-live="polite">
+<b id="roi-title">Cost vs. benefit</b>
+<div><strong id="roi-value">—</strong> Annual ROI</div>
+<small id="roi-caption">Enter both annual amounts.</small>
+</div>
+<div class="roi-bars">
+<label for="budget">Protection cost (₹) <input id="budget" aria-label="All-in annual cost (₹)" type="number" min="1" max="1000000000000" placeholder="Enter cost" required></label>
+<div class="roi-track"><div id="cost-bar"></div></div>
+<label for="avoided">Losses avoided (₹) <input id="avoided" aria-label="Additional annual losses avoided (₹)" type="number" min="0" max="1000000000000" placeholder="Enter benefit" required></label>
+<div class="roi-track"><div id="benefit-bar"></div></div>
+</div>
 </form>
-<div id="annual" aria-live="polite"></div>
+<details id="details">
+<summary>Assumptions &amp; sources</summary>
+<small>Fictional transfer. Investigation costs can arise in either outcome. Annual ROI uses separate figures for the same year.</small>
+<p>Include software, setup and review costs. Count only extra losses prevented beyond existing checks, after recoveries. ROI = (losses avoided − cost) ÷ cost × 100. <a href="https://neuraldefend.com/platform/neurocall" target="_blank" rel="noopener">Get a vendor quote ↗</a></p>
+<p class="evidence"><b>Why this matters in India</b> · <a href="https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784288188963.pdf" target="_blank" rel="noopener">SEBI’s July 2026 warning ↗</a> describes executive impersonation by voice cloning. In a separate Mumbai case, police alleged that a company transferred over ₹10 crore across 63 accounts. <a href="https://www.indiatoday.in/cities/delhi/story/ai-voice-cloning-fraud-delhi-police-arrest-five-rs-10-crore-mumbai-company-scam-2928485-2026-06-17" target="_blank" rel="noopener">India Today ↗</a></p>
 </details>
 <div class="case-actions"><button id="restore">↺ Reset</button><a href="evidence.html">Explore reported cases ↗</a><button class="pill" id="download">Download business case ↓</button></div>
 </section>
