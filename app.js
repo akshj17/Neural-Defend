@@ -1,95 +1,193 @@
-const $=s=>document.querySelector(s),app=$('#app'),tabs=['Deployment','Work call','Security','Business case'],teams=['Treasury','Finance','Executive'],people=['Aarav Sharma','Priya Kapoor','Rohan Verma','Meera Iyer','Kabir Jain','Nisha Roy','Ravi Rao','Tara Shah','Kunal Sen'],models=['Galaxy S24','Pixel 9','Personal dialler'],policies=['Employee alert + callback','Alert + immediate security review']
-const logo=[10,19,28,39,25,18,9].map((h,j)=>'<i style="height:'+h+'px;animation-delay:-'+j*.19+'s"></i>').join('')
-$('.wave').innerHTML=logo
-const art='<svg class="art" viewBox="0 0 700 400" preserveAspectRatio="none" aria-hidden="true">'+Array.from({length:46},(_,i)=>'<path d="M-10 '+(170+i*3)+' Q76 '+(-15+4*i)+' 157 '+(174+i*1.3)+' T355 180 T530 '+(187+i*1.5)+' Q610 '+(350-i*3)+' 720 '+(125+i*3)+'" stroke="hsl('+(249+i*.5)+' 100% '+(55+27*Math.sin(i/14))+'%)" stroke-width="'+(i%9?1:2)+'" fill="none"/>').join('')+'</svg>'
-let state,tab,timer,player
-const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n)
-const defaults=['','']
-let values
-function reset(){stop();state={team:0,policy:0,selected:[0,1],installed:[],connected:[],phase:0};values=[...defaults];go(0)}
-function stop(){clearTimeout(timer);player?.pause()}
-function play(file){player?.pause();player=new Audio('assets/'+file+'.m4a');player.play().catch(()=>{})}
-function go(n){tab=n;render();if(innerWidth<781&&n!==0)$('nav').scrollIntoView();else window.scrollTo(0,0)}
-function button(label,id,primary=true,disabled=false){return '<button data-action="'+id+'" class="'+(primary?'primary':'')+'" '+(disabled?'disabled':'')+'>'+label+'</button>'}
-function metrics(list){return '<div class="metrics">'+list.map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div>'}
-function render(){
-const s=state,team=teams[s.team],en=s.installed.length,ready=s.connected.length,who=people[s.connected[0]??s.installed[0]??s.selected[0]??s.team*3],ph=s.phase
-$('nav').innerHTML=tabs.map((t,n)=>'<button data-tab="'+n+'" class="'+(n===tab?'on':'')+'" aria-current="'+(n===tab?'step':'false')+'"><b>'+(n+1)+'</b>'+t+'</button>').join('')
-app.className=tab===1?'call':''
-let l='',r='',cta='',head=en?ready?'Protection active':'App installed':'Awaiting deployment',desc=en?who:'Work profile',cmd='',detail=''
-if(tab===0){
-l='<h2>Managed devices</h2><p>Choose who gets the work app through mobile device management (MDM).</p><h3>Department</h3><div class="segment">'+teams.map((v,k)=>'<button data-team="'+k+'" aria-pressed="'+(s.team===k)+'" class="'+(s.team===k?'on':'')+'">'+v+'</button>').join('')+'</div><h3>Devices ('+s.selected.length+' selected)</h3>'
-for(let j=0;j<3;j++){
-let n=s.team*3+j,name=people[n]
-l+='<label class="device"><input type="checkbox" data-id="'+n+'" '+(s.selected.includes(n)?'checked ':'')+(en||j===2?'disabled':'')+'><b class="initial">'+name.split(' ').map(x=>x[0]).join('')+'</b><span><b>'+name+'</b><small>'+models[j]+'</small></span><span class="chip '+(j===2?'off':'')+'">'+(j===2?'Unsupported':s.connected.includes(n)?'Connected':s.installed.includes(n)?'Installed':'Enrolled')+'</span></label>'
+const $=q=>document.querySelector(q)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const handset=createHandset($('#device'),reduced)
+const teams=['Treasury','Finance','Executive']
+const staff=[
+ ['Aarav Sharma','Priya Kapoor','Rohan Verma'],
+ ['Meera Iyer','Kabir Jain','Nisha Roy'],
+ ['Aditya Rao','Tara Shah','Kunal Sen']
+]
+const devices=['Galaxy S24','Pixel 9','Personal phone']
+const policies=['Employee alert, then manual escalation','Notify security immediately']
+const steps=['Select employees','Remote installation','Connect work calls','Security dashboard']
+const primary=(id,label,disabled=false)=>'<button class="pill" data-action="'+id+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
+const more=(id,label)=>'<button class="ghost" data-action="'+id+'">'+label+'</button>'
+const actions=html=>'<div class="flow">'+html+'</div>'
+const pair=(label,value,detail='')=>'<div class="pair"><span>'+label+(detail?'<small>'+detail+'</small>':'')+'</span><b>'+value+'</b></div>'
+const metric=(label,value)=>'<div><small>'+label+'</small><b>'+value+'</b></div>'
+const track='<div class="track"><i></i></div>'
+let state,task,screenData
+const selected=()=>state.people.map(i=>staff[state.team][i])
+const who=()=>selected()[0]||teams[state.team]
+function reset(){
+ stopAudio()
+ task?.kill()
+ state={team:0,people:[0,1],phase:'select',policy:0,installed:false,connected:false,score:0}
+ $('[data-playback]').textContent='Simulation only · No device or call access'
+ render(false)
 }
-l+='<h3><label for="policy">Alert policy</label></h3><select id="policy" '+(en?'disabled':'')+'>'+policies.map((v,k)=>'<option '+(s.policy===k?'selected':'')+'>'+v+'</option>').join('')+'</select><small class="min">'+(en?ready?'Only authorised work calls are covered. Reset to change the pilot.':'The app needs a separate, authorised audio connection.':'Personal calls stay outside the pilot. One department per run.')+'</small>'
-cta=button(!en?'Deploy to '+team:!ready?'Connect authorised work calls':'Open work call →',!en?'deploy':!ready?'connect':'call',true,!s.selected.length)
-}else if(tab===1){
-let titles=['Incoming work call','Listening…','Suspicious voice','Payment on hold','Calling back…','CFO denied request','Case escalated']
-head=ready?titles[ph]:head
-desc=ready?(ph===4?'Company directory':ph===5?'Verified office line':'CFO  ·  ₹25,00,000'):desc
-l='<h2>'+who+' · '+team+'</h2><p>Simulated CFO impersonation</p>'
-if(!ready){l+='<p>Deploy the app and connect a supported work line first.</p>';cta=button('Open deployment','home')}
-else{
-l+='<blockquote>“Pachchees lakh abhi transfer karo. Main meeting mein hoon.”</blockquote><p>Transfer ₹25 lakh now. I’m in a meeting.</p><ul class="steps">'+['Work call connected','Possible synthetic voice detected','Payment paused','CFO denied the request on a trusted line','Escalated to security'].map((x,k)=>'<li>'+([1,2,3,5,6][k]<=ph?'✓ ':'')+x+'</li>').join('')+'</ul><p>A voice signal is a warning. Always use independent verification and dual approval.</p>'
-let options=[['Answer call','answer'],null,['Pause payment','hold'],['Call directory number','verify'],null,['Record & escalate','record'],['View security report','report']]
-if(options[ph])cmd=button(...options[ph])
-detail=['Tap to hear the recorded request.','Checking authorised call audio…',s.policy?'Security notified. Verify independently.':'Verify before paying.','Use the saved office number.','Contacting the CFO…','“Maine toh koi payment nahi maangi.”','₹25 lakh remains on hold.'][ph]
-cta=button('View security dashboard','report',false)
-}}
-if(tab<2){
-const status=(title,value,ok,path)=>'<div class="status"><svg viewBox="0 0 24 24" stroke="white" stroke-width="1.6" fill="none">'+path+'</svg><span><b>'+title+'</b><small>'+value+'</small></span><i>'+(ok?'✓':'○')+'</i></div>'
-r='<section class="stage">'+art+'<div class="phone"><div class="spread">9:41 <span class="camera"></span>▮▮▮ ▰</div><div class="middle" aria-live="polite"><div class="wave '+(tab===1&&[1,4].includes(ph)?'active ':'')+(tab===1&&ph===2?'warn':'')+'">'+logo+'</div><h2>'+head+'</h2><p>'+desc+'</p>'+(detail?'<p>'+detail+'</p>':'')+cmd+'</div>'+status('Device setup',en?'App installed':'Not started',en,'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>')+status('NeuroCall protection',ready?'Work calls only':en?'Awaiting connection':'Not started',ready,'<path d="M12 2L3 6v6q1 6 9 10 8-4 9-10V6Z M8 12l3 3 5-6"/>')+'</div></section>'
-}else if(tab===2){
-let flagged=ph>=2,review=flagged&&(s.policy||ph===6)
-l='<h2>Security dashboard</h2><p>'+team+' · current simulation</p>'+metrics([['Protected devices',ready+' / 3'],['Installed apps',en],['Work calls analysed',+flagged],['Suspicious calls',+flagged],['Pending investigations',+!!review],['Verified denials',+(ph>=5)]])+'<p>One device is unsupported. Only the demo work line can supply a signal.</p>'
-cta=button('Calculate business impact →','roi')+button('Return to work call','call',false)
-r='<section class="card night"><h2>Incident record</h2><p>'+policies[s.policy]+'</p>'+metrics([['Flagged exposure',money(flagged?2500000:0)],['Payment',ph>=3?'On hold':ph?'Pending':'No request']])+'<h3>'+who+'</h3><p>'+(ph>=5?'Directory callback complete. The CFO denied the request.':flagged?'Possible synthetic speech. Independent verification required.':'No alert recorded yet.')+'</p><p>'+(review?'Security review open.':ph>=2?'Awaiting employee escalation.':'Start the work call to test the policy.')+'</p><p>Exposure is the requested transfer amount. Avoided loss depends on what existing controls would have caught.</p></section>'
-}else{
-l='<h2>Would protection pay for itself?</h2><p>Use your annual quote, implementation and review costs. Estimate only additional losses avoided beyond existing checks after recoveries. The simulated call cannot establish annual savings.</p><div class="fields">'+['All-in annual cost (₹)','Additional annual losses avoided (₹)'].map((x,j)=>'<label>'+x+'<input type="number" data-field="'+j+'" value="'+values[j]+'" min="'+(j===0?1:0)+'" max="1000000000000" required></label>').join('')+'</div>'
-cta=button('Clear estimates','restore',false)
-r='<section class="card night"><h2>Annual business case</h2><div id="results" aria-live="polite"></div><div class="actions">'+button('Download 30-day pilot brief','brief')+'<a class="button" target="_blank" rel="noopener" href="https://neuraldefend.com/platform/neurocall">Request a pilot with Neural Defend ↗</a><small class="min">Select Request NeuroCall demo on the official page. Ask for a 15-minute treasury review.</small></div></section>'
+function show(phase){
+ state.phase=phase
+ render()
 }
-app.innerHTML='<section class="card">'+l+'<div class="actions">'+cta+'</div></section>'+r
-if(tab===3)calc()
+function updatePhone(title,sub,mode='idle',busy=false,risk=false){
+ const app=state.installed?'Installed':state.phase==='installing'?'Installing':'Pending'
+ const line=state.connected?'Connected':state.phase==='connecting'?'Connecting':'Disconnected'
+ screenData={name:who(),title,sub,mode,app,line,busy,risk}
+ $('.scene').dataset.mode=mode
+ $('#mdm b').textContent=state.installed?'App installed':state.phase==='installing'?'Installing…':state.people.length+' selected'
+ $('#line b').textContent=line
+ $('#mdm').classList.toggle('live',state.installed)
+ $('#line').classList.toggle('live',state.connected)
+ handset(screenData,0,state.score)
 }
-function calc(){
-const fields=[...document.querySelectorAll('[data-field]')]
-values=fields.map(field=>field.value)
-const [cost,avoided]=fields.map(field=>field.valueAsNumber)
-const result=fields.every(field=>field.validity.valid)&&NeuroCallBusinessModel.annualReturn(cost,avoided)
-const rows=result?[['Annual cost',money(cost)],['Additional losses avoided',money(avoided)],['Estimated net savings',money(result.net)],['Estimated ROI',result.roi.toFixed(1)+'%']]:[]
-const msg=result?'ROI = (additional avoided losses − cost) ÷ cost × 100.':'Enter your annual cost and avoided losses to calculate ROI. You can download a pilot brief without estimates.'
-$('#results').innerHTML=metrics(rows)+'<p>'+msg+'</p><small>Track callback completion, added reviews and cases missed by existing checks.</small>'
-return ['NeuroCall | 30-day discovery pilot',teams[state.team],policies[state.policy],'Simulation only. Proposed pilot for one authorised work line.',...rows.map(x=>x.join('  ')),msg,'Week 1 — approve scope and enrol test devices. Week 2 — validate authorised stream. Week 3 — test consented examples. Week 4 — review alert timing, false positives, review costs and incremental catches.','Request a 15-minute fit check at https://neuraldefend.com/platform/neurocall'].join('\n')
+function render(animate=true){
+ const {phase,people,connected,team,policy}=state
+ const count=people.length
+ const step=phase==='select'?0:['install','installing'].includes(phase)?1:!connected?2:3
+ document.querySelectorAll('.progress li').forEach((li,i)=>{
+  li.classList.toggle('done',i<step)
+  li.querySelector('b').textContent=i<step?'✓':i+1
+  if(i===step)li.setAttribute('aria-current','step')
+  else li.removeAttribute('aria-current')
+ })
+ $('#step').textContent='0'+(step+1)+' / '+steps[step]
+ let title,description,controls='',mode=''
+ const phones=count+' '+(count===1?'phone':'phones')
+ if(!step){
+  title='Deploy with <em>MDM.</em>'
+  description='<strong>Mobile device management (MDM)</strong> lets IT install NeuroCall remotely. Choose the employees who need it on their company phones.'
+  controls='<div class="switch" role="group" aria-label="Department">'+teams.map((name,i)=>'<button data-team="'+i+'" aria-pressed="'+(team===i)+'">'+name+'</button>').join('')+'</div>'
+  controls+='<div class="list">'+staff[team].map((name,i)=>'<label class="device"><input type="checkbox" data-device="'+i+'" '+(people.includes(i)?'checked ':'')+(i===2?'disabled':'')+'><span class="initial">'+name.split(' ').map(w=>w[0]).join('')+'</span><span>'+name+'<small>'+devices[i]+'</small></span><span class="chip '+(i===2?'':'ok')+'">'+(i===2?'Excluded':'Enrolled')+'</span></label>').join('')+'</div>'
+  controls+=actions(primary('install',count?'Review '+phones+' →':'Select an employee',!count))
+  updatePhone(count?'Work profile':'Select a phone',teams[team]+'  ·  MDM')
+ }else if(step===1){
+  const busy=phase==='installing'
+  title=busy?'Installing…':'Install remotely.'
+  description='IT sends NeuroCall to the selected phones through <strong>MDM</strong>. Installing the app alone gives it no access to calls.'
+  controls=selected().map((name,i)=>pair(name,busy?'Installing…':'Enrolled',devices[people[i]])).join('')
+  controls+=busy?track:actions(primary('deploy','Install via MDM →')+more('select','Edit selection'))
+  updatePhone(busy?'Installing…':'Ready to install',phones+'  ·  '+teams[team],'idle',busy)
+ }else if(!connected){
+  const busy=phase==='connecting'
+  title=busy?'Connecting…':'App installed.'
+  description='<strong>Work calls are still disconnected.</strong> IT must separately connect an authorised work line. Personal calls stay private.'
+  controls=pair('MDM installation','<span class="green">✓ '+count+' of '+count+' installed</span>')+pair(teams[team]+' work line',busy?'Connecting…':'Disconnected','Company calling app')
+  controls+=busy?track:'<label class="policy" for="policy">When a call is flagged</label><select id="policy">'+policies.map((p,i)=>'<option '+(i===policy?'selected':'')+'>'+p+'</option>').join('')+'</select>'+actions(primary('connect','Connect authorised work calls →'))
+  updatePhone(busy?'Connecting…':'App installed','Audio access pending','wait',busy)
+ }else{
+  const flagged=['alert','held','reply','denied','reported'].includes(phase)
+  const paused=flagged&&phase!=='alert'
+  const checked=['denied','reported'].includes(phase)
+  const notified=flagged&&(policy||phase==='reported')
+  const status=notified?'Review open':flagged?'Employee alerted':'No alerts'
+  const views={
+   ready:['Security dashboard','The '+teams[team]+' work line is connected. Run the CFO call to see what security can review.','Line connected','Ready for a test','safe'],
+   call:['Checking the call.',who()+' is taking a simulated work call. The caller claims to be the CFO.','CFO calling','Work call','idle'],
+   alert:['Possible cloned voice.','The caller wants ₹25 lakh released. Pause the payment and verify the request independently.','High risk','₹25 lakh requested','danger'],
+   held:['Payment paused.','Call the CFO on the number saved in the company directory.','On hold','₹25 lakh','wait'],
+   reply:['Calling the CFO…','The employee is checking the request on the saved office number.','Calling back','Company directory','idle'],
+   denied:['Request denied.','The CFO confirmed the request was fake. The payment stays on hold.','CFO verified','Request denied','safe'],
+   reported:['Security notified.','Security can review the alert, payment hold and callback result in one incident record.','Case recorded','₹25 lakh on hold','safe']
+  }
+  const [heading,copy,head,sub,tone]=views[phase]
+  title=heading;description=copy;mode=tone
+  updatePhone(head,sub,tone,false,['call','alert'].includes(phase))
+  controls='<div class="counts">'+metric('Apps installed',count)+metric('Work lines',1)+metric('Flagged calls',+flagged)+'</div>'
+  if(['call','alert','reply'].includes(phase)){
+   controls+='<div id="caption"></div>'
+   if(phase!=='reply')controls+='<div id="meter">Simulated voice risk <b id="risk-score"></b></div>'+track
+  }else{
+   controls+=pair(who(),status,teams[team]+' · '+(policy?'Immediate review':'Manual escalation'))
+   if(paused)controls+=pair('Payment','₹25 lakh on hold')
+   if(checked)controls+=pair('Directory callback','Request denied')
+  }
+  const buttons={
+   ready:primary('answer','Run test call →')+more('brief','Pilot brief ↓'),
+   call:more('cancel','End test'),
+   alert:primary('held','Pause payment')+(policy?'<small>Security notified</small>':''),
+   held:primary('verify','Call CFO →'),
+   reply:more('held','End callback'),
+   denied:primary('reported',policy?'Send callback result →':'Escalate to security →'),
+   reported:'<a href="./index.html#business" class="pill">See financial impact →</a>'+more('brief','Pilot brief ↓')+more('cancel','Run again')
+  }
+  controls+=actions(buttons[phase])
+ }
+ $('#title').className=mode
+ $('#title').innerHTML=title
+ $('#explain').innerHTML=description
+ $('#controls').innerHTML=controls
+ if(animate&&!reduced){
+  gsap.fromTo('#copy, #controls',{opacity:.15,y:12},{opacity:1,y:0,duration:.32,stagger:.045,overwrite:true})
+  gsap.fromTo('.badge',{scale:.94},{scale:1,duration:.46,ease:'back.out(2)',overwrite:true})
+ }
 }
-document.addEventListener('input',e=>{
- if(e.target.dataset.field!=null)calc()
-})
-document.onchange=e=>{
-let x=e.target,n=x.dataset.id
-if(n!=null){state.selected=x.checked?[...state.selected,+n]:state.selected.filter(v=>v!==+n);render()}
-if(x.id==='policy')state.policy=x.selectedIndex
+function provision(install){
+ show(install?'installing':'connecting')
+ const value={percent:0}
+ task=gsap.to(value,{percent:100,duration:reduced ? .12 : 1.55,ease:'power2.inOut',onUpdate(){
+  $('.track i').style.transform='scaleX('+value.percent/100+')'
+  handset(screenData,value.percent)
+ },onComplete(){
+  if(install)state.installed=true
+  else state.connected=true
+  show(install?'installed':'ready')
+ }})
 }
-document.onclick=e=>{
-let x=e.target.closest('button');if(!x)return
-let {team,tab:n,action:a}=x.dataset,s=state
-if(n!=null)return go(+n)
-if(x.id==='reset')return reset()
-if(team!=null){if(+team===s.team)return;if(s.installed.length&&!confirm('Start a new simulation and clear this case?'))return;stop();Object.assign(s,{team:+team,selected:[team*3,team*3+1],installed:[],connected:[],phase:0});return render()}
-if(a==='home')return go(0)
-if(a==='deploy')s.installed=s.selected.filter(v=>v%3!==2)
-if(a==='connect')s.connected=[...s.installed]
-if(a==='call')return go(1)
-if(a==='answer'||a==='verify'){let first=a==='answer';s.phase=first?1:4;play(first?'call':'reply');timer=setTimeout(()=>{s.phase=first?2:5;if(tab!==3)render()},2850)}
-if(a==='hold')s.phase=3
-if(a==='record')s.phase=6
-if(a==='report')return go(2)
-if(a==='roi')return go(3)
-if(a==='restore')values=[...defaults]
-if(a==='brief'){const url=URL.createObjectURL(new Blob([calc()],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.download='NeuroCall-pilot.txt';link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),3000);return}
-render()
+function startCall(clip){
+ const callback=clip==='reply'
+ state.score=0
+ show(callback?'reply':'call')
+ function sync(seconds){
+  if(!callback&&seconds>=alertTime&&state.phase==='call')show('alert')
+  const words=caption(clip,seconds)
+  if($('#caption').textContent!==words)$('#caption').textContent=words
+  if(callback)return
+  state.score=riskAt(seconds)
+  $('#risk-score').textContent=state.score?state.score+'%':'Listening…'
+  $('.track i').classList.toggle('red',state.phase==='alert')
+  $('.track i').style.transform='scaleX('+state.score/100+')'
+  handset(screenData,0,state.score)
+ }
+ sync(0)
+ play(clip,()=>callback?show('denied'):sync(duration.call),sync)
 }
+function downloadBrief(){
+ const plan=['NeuroCall · Proposed 30-day pilot · Simulation',teams[state.team]+' · '+selected().length+' managed phones · 1 authorised work line',policies[state.policy],
+ 'Week 1 — Agree scope, notice, consent and access with IT and security.',
+ 'Week 2 — Assign the app via MDM. Connect the approved work stream separately. Exclude personal calls.',
+ 'Week 3 — Test consented calls. Record false alerts, missed cases and callback completion.',
+ 'Week 4 — Compare incremental protection and costs with existing controls. Disconnect access when the pilot ends.',
+ 'https://neuraldefend.com/platform/neurocall']
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([plan.join('\n')],{type:'text/plain;charset=utf-8'}))
+ link.download='NeuroCall-pilot.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+$('#controls').onchange=e=>{
+ const el=e.target
+ if(el.id==='policy'){state.policy=el.selectedIndex;return}
+ if(el.dataset.device===undefined||el.disabled)return
+ state.people=[...document.querySelectorAll('[data-device]:checked')].map(input=>+input.dataset.device)
+ render(false)
+ $('[data-device="'+el.dataset.device+'"]').focus({preventScroll:true})
+}
+$('#controls').onclick=e=>{
+ const button=e.target.closest('button')
+ if(!button||button.disabled)return
+ const {team,action}=button.dataset
+ if(team!==undefined){
+  if(+team===state.team)return
+  state.team=+team;state.people=[0,1];render(false)
+  $('[data-team="'+team+'"]').focus({preventScroll:true})
+  return
+ }
+ if(action==='brief'){downloadBrief();return}
+ if(action==='deploy'||action==='connect')provision(action==='deploy')
+ else if(action==='answer'||action==='verify')startCall(action==='answer'?'call':'reply')
+ else {stopAudio();show(action==='cancel'?'ready':action)}
+ if(e.detail===0)$('#title').focus({preventScroll:true})
+ if(innerWidth<=780)$('.progress').scrollIntoView({behavior:reduced?'instant':'smooth'})
+}
+$('#reset').onclick=()=>{reset();window.scrollTo(0,0)}
+if(location.hash==='#business')location.replace('./index.html#business')
 reset()
-if(location.hash==="#business")go(3)

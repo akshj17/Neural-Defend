@@ -4,24 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NeuroCall · Reported fraud and model tests</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="voice.css">
+<script defer src="navigation.js"></script>
+<script src="assets/gsap.min.js"></script>
 <style>
-body{background:linear-gradient(#f6f1ff,white 55%);--blue:#6821d8;--ink:#191329}
-main{max-width:810px;margin:auto;padding:0 16px 50px}
-article{background:white;border:1px solid #e8e0fa;border-radius:22px;padding:clamp(16px,4vw,36px);margin:24px 0;box-shadow:0 12px 40px #41208409}
-h1{font-size:clamp(31px,5vw,48px)}h2{font-size:clamp(21px,4vw,30px)}
-p{line-height:1.55;margin:12px 0}a{color:var(--blue)}
+nav [aria-current],main a:not(.pill){color:var(--violet)}
+main{width:var(--width);max-width:1050px;margin:auto;padding:40px 0 60px}
+h1{font-size:clamp(38px,5vw,74px);max-width:17ch;margin:10px 0 36px}
+article{border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3.2vw,46px);margin:24px 0;background:linear-gradient(125deg,#faf7ff,white 65%);box-shadow:0 14px 36px #42217f07}
+h2{font-size:clamp(26px,2.8vw,42px);margin:0 0 15px}
+p{max-width:68ch;margin:14px 0;font-size:16px}
 .choices{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
-.choices button{border-radius:24px;font-size:14px;padding:10px 14px;min-height:44px}
-button[aria-pressed=true]{background:var(--blue);color:white}
-strong{display:block;font-size:clamp(30px,6vw,54px);letter-spacing:-.05em;color:var(--blue)}
-aside{background:#f7f4ff;padding:16px;border-radius:14px;margin:18px 0}
-aside p{margin-bottom:0}small{font-size:14px;color:var(--mute)}summary{color:var(--blue)}
+.choices button{border-radius:24px;font-size:14px;padding:10px 16px;min-height:44px;font-weight:600;background:#f0eafa}
+.choices button[aria-pressed=true]{background:linear-gradient(115deg,#8800fc,#5600bf);color:white}
+strong{display:block;font-size:clamp(34px,4.6vw,68px);letter-spacing:-.05em;color:var(--violet)}
+aside{background:#f4effe;padding:20px;border-radius:18px;margin:18px 0}
+article small{font-size:14px;color:var(--muted);font-weight:400}
+#response:empty{display:none}
+@media(min-width:960px){
+ article:first-of-type{display:grid;grid-template-columns:1.15fr 1fr;column-gap:5%;align-items:center}
+ article:first-of-type>:is(h2,.choices,small){grid-column:1/-1}
+ article:first-of-type>small{margin-top:24px}
+}
 </style>
-<link rel="stylesheet" href="enterprise.css"></head>
+</head>
 <body>
-<header><a class="brand" href="index.html"><b>NeuroCall</b></a><a href="index.html">Back to simulation</a></header>
+<header>
+<a class="brand" href="./index.html" aria-label="NeuroCall home"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>NeuroCall</a>
+<nav id="pages"><a href="./index.html#call">Call simulation</a><a aria-current="page" href="evidence.html">Real cases</a><a href="./index.html#business">ROI calculator</a><a href="deployment.html">Deployment</a></nav>
+<a class="pill" href="./index.html#pilot">Request pilot <span>↗</span></a>
+<button id="menu" aria-expanded="false" aria-label="Menu" aria-controls="pages">☰</button>
+</header>
 <main>
+<small>REPORTED CASES &amp; MODEL TESTS</small>
 <h1>When a familiar voice moves money</h1>
 <article>
 <h2>Where could your team pause?</h2>
@@ -43,8 +58,9 @@ aside p{margin-bottom:0}small{font-size:14px;color:var(--mute)}summary{color:var
 <p>The ₹25 lakh call uses scripted ElevenLabs audio and a simulated alert. A pilot should measure false alarms, missed detections and time to first warning on your own lines.</p>
 <a href="https://neuraldefend.com/insights/topics/voice-deepfake-detection-for-contact-centers" target="_blank" rel="noopener">Neural Defend’s evaluation guide ↗</a></details>
 </article>
-<a class="button primary" href="index.html#business">Estimate your own exposure →</a>
+<a class="pill" href="index.html#business">Estimate your own exposure →</a>
 </main>
+<footer><b>NeuroCall by Neural Defend</b><a href="./pitch.html">Pitch deck</a><a href="assets/reel.mp4">Watch reel</a><a href="./deployment.html">Deployment</a></footer>
 <script>
 const cases=[
  ['Fideuram','Private banking · Italy · 2026','About €95 million','transferred across multiple payments','A message appeared to come from the group CEO. A follow-up call reportedly used a cloned lawyer’s voice to confirm the request.','Call the legal office using the internal directory before authorising the first transfer.','Neural Defend','https://neuraldefend.com/insights/weekly-threat-report/2026-09-28'],
@@ -52,12 +68,15 @@ const cases=[
  ['Arup','Engineering · Hong Kong · 2024','About HK$200 million','reported loss','An employee received a message impersonating the CFO and joined a deepfake video meeting. Hong Kong authorities reported transfers to five local accounts.','End the meeting and contact the CFO through a trusted company channel before releasing funds.','Hong Kong government','https://www.info.gov.hk/gia/general/202406/26/P2024062600192p.htm']
 ]
 const channels=[['Studio','99.93','0.1','0.0'],['16 kHz wideband','99.60','0.4','0.4'],['8 kHz narrowband','98.94','1.5','0.7']]
+function reveal(id){
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.fromTo('#'+id,{opacity:.2,y:10},{opacity:1,y:0,duration:.35,overwrite:true})
+}
 function choices(id,labels,select,initial=0){
  const group=document.getElementById(id)
  const buttons=labels.map((label,i)=>{
   const b=document.createElement('button')
   b.textContent=label
-  b.onclick=()=>{buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));select(i)}
+  b.onclick=()=>{buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));select(i);reveal({cases:"incident",channels:"score",checks:"response"}[id])}
   group.append(b)
   return b
  })

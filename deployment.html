@@ -1,6 +1,53 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NeuroCall · Treasury simulation</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="enterprise.css">
-<header><a class="brand" href="./index.html" title="Back to call"><span class="wave"></span><span><b>NeuroCall</b><small>by Neural Defend</small></span></a><span class="tag">Simulation</span><button id="reset">↻ &nbsp; Reset demo</button></header>
-<main><h1>Deploy NeuroCall</h1><p class="lead">Distribute the work app, then connect authorised calls. <a href="evidence.html">Explore real cases and model tests ↗</a></p>
-<nav aria-label="Simulation stages"></nav><div id="app"></div>
-<footer><span>Fictional devices and simulated signals. No calls are monitored.</span><a href="pitch.html">View pitch</a><a href="assets/reel.mp4">Watch reel</a><a href="NeuroCall-Demo.html" target="_blank">Original demo</a></footer></main>
-<script src="business-model.js"></script><script src="app.js"></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MDM deployment · NeuroCall</title>
+<link rel="stylesheet" href="voice.css">
+<link rel="stylesheet" href="deployment.css">
+<script defer src="assets/gsap.min.js"></script>
+<script defer src="assets/three.min.js"></script>
+<script defer src="navigation.js"></script>
+<script defer src="glass.js"></script>
+<script defer src="call-audio.js"></script>
+<script defer src="device.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="./index.html" aria-label="NeuroCall home"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>NeuroCall</a>
+<nav id="pages"><a href="./index.html#call">Call simulation</a><a href="evidence.html">Real cases</a><a href="./index.html#business">ROI calculator</a><a aria-current="page" href="deployment.html">Deployment</a></nav>
+<a class="pill" href="./index.html#pilot">Request pilot <span>↗</span></a>
+<button id="menu" aria-expanded="false" aria-label="Menu" aria-controls="pages">☰</button>
+</header>
+<main>
+<ol class="progress" aria-label="Deployment progress">
+<li><b>1</b>Employees</li><li><b>2</b>MDM install</li><li><b>3</b>Work calls</li><li><b>4</b>Security</li>
+</ol>
+<section class="workspace">
+<div id="copy">
+<div class="eyebrow"><i></i> <span id="step"></span></div>
+<h1 id="title" tabindex="-1"></h1>
+<p id="explain"></p>
+</div>
+<div id="controls"></div>
+<div class="scene" aria-label="Simulated corporate phone">
+<div class="halo"></div>
+<div class="orbit"></div>
+<div id="device"></div>
+<div class="badge" id="mdm"><span class="glyph"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span><span>MDM<b></b></span></div>
+<div class="badge" id="line"><span class="glyph"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg></span><span>Work calls<b></b></span></div>
+</div>
+</section>
+<div class="utility">
+<button id="reset">↻ &nbsp;Reset demo</button>
+<span data-playback role="status">Simulation only · No device or call access</span>
+<a href="./index.html#business">Cost calculator ↗</a>
+</div>
+<details class="sources"><summary>How MDM and call access work</summary>
+<p>IT assigns the approved app to enrolled corporate devices using mobile device management (MDM). The company separately connects a supported, authorised work audio stream. If the stream is unavailable, the app stays installed without call analysis. Personal calls are outside this pilot.</p>
+<a href="https://learn.microsoft.com/en-us/intune/intune-service/apps/apps-deploy" target="_blank" rel="noopener">Microsoft Intune app assignment ↗</a> &nbsp; <a href="https://neuraldefend.com/platform/neurocall" target="_blank" rel="noopener">NeuroCall integration ↗</a>
+</details>
+</main>
+<footer><b>NeuroCall by Neural Defend</b><a href="./pitch.html">Pitch deck</a><a href="assets/reel.mp4">Watch reel</a><a href="./evidence.html">Real cases</a></footer>
+</body></html>
